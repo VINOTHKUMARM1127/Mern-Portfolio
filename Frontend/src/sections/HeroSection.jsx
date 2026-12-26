@@ -62,12 +62,12 @@ function SkeletonHero() {
   return (
     <div className="w-full max-w-6xl mx-auto flex flex-col-reverse lg:flex-row justify-between items-center gap-12 animate-pulse">
       <div className="flex-1 space-y-4">
-        <div className="h-8 w-48 bg-gray-700/50 rounded-full" />
-        <div className="h-12 w-3/4 bg-gray-700/50 rounded" />
-        <div className="h-24 w-full bg-gray-700/50 rounded" />
-        <div className="h-10 w-full bg-gray-700/50 rounded" />
+        <div className="h-8 w-48 bg-ink/10 rounded-full" />
+        <div className="h-12 w-3/4 bg-ink/10 rounded" />
+        <div className="h-24 w-full bg-ink/10 rounded" />
+        <div className="h-10 w-full bg-ink/10 rounded" />
       </div>
-      <div className="w-[280px] h-[280px] bg-gray-700/50 rounded-full" />
+      <div className="w-[280px] h-[280px] bg-ink/10 rounded-full" />
     </div>
   );
 }
@@ -83,7 +83,7 @@ const socialConfig = [
   },
   { key: "linkedin", icon: TbBrandLinkedin, getHref: (v) => v, label: "LinkedIn", color: "#0A66C2" },
   { key: "facebook", icon: TbBrandFacebook, getHref: (v) => v, label: "Facebook", color: "#1877F2" },
-  { key: "github", icon: TbBrandGithub, getHref: (v) => v, label: "GitHub", color: "#ffffff" },
+  { key: "github", icon: TbBrandGithub, getHref: (v) => v, label: "GitHub", color: "var(--color-text)" },
   { key: "instagram", icon: TbBrandInstagram, getHref: (v) => v, label: "Instagram", color: "#E1306C" },
   { key: "twitter", icon: TbBrandTwitter, getHref: (v) => v, label: "Twitter / X", color: "#1DA1F2" },
 ];
@@ -116,8 +116,8 @@ export default function HeroSection() {
                 <div
                   className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium ${
                     settings?.isAvailable
-                      ? "bg-green-500/10 border border-green-500/30 text-green-400"
-                      : "bg-yellow-500/10 border border-yellow-500/30 text-yellow-400"
+                      ? "bg-green-500/10 border border-green-500/30 text-positive"
+                      : "bg-yellow-500/10 border border-yellow-500/30 text-caution"
                   }`}
                   role="status"
                 >
@@ -132,7 +132,7 @@ export default function HeroSection() {
               </motion.div>
 
               {/* Greeting */}
-              <motion.p variants={fadeUp} className="text-lg text-ink/60 mb-2">
+              <motion.p variants={fadeUp} className="text-lg text-muted mb-2">
                 {hero.greetings}
               </motion.p>
 
@@ -144,7 +144,7 @@ export default function HeroSection() {
               {/* Designation with gradient */}
               <motion.h2
                 variants={fadeUp}
-                className="text-2xl md:text-3xl font-semibold bg-gradient-to-r from-violet-400 via-purple-400 to-cyan-400 text-transparent bg-clip-text mb-6 animate-gradient bg-[length:200%_200%]"
+                className="text-2xl md:text-3xl font-semibold gradient-text mb-6 animate-gradient bg-[length:200%_200%]"
               >
                 {hero.designation}
               </motion.h2>
@@ -165,7 +165,7 @@ export default function HeroSection() {
                   as="a"
                   href={settings?.primaryCtaLink || "/contact"}
                   strength={0.2}
-                  className="flex items-center gap-2 px-7 py-4 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 text-ink font-semibold shadow-lg shadow-violet-500/25 hover:shadow-violet-500/40 transition-shadow duration-300"
+                  className="flex items-center gap-2 px-7 py-4 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 text-white font-semibold shadow-lg shadow-violet-500/25 hover:shadow-violet-500/40 transition-shadow duration-300"
                   title="Discuss a project"
                 >
                   <TbMail size={20} aria-hidden="true" />
@@ -179,7 +179,7 @@ export default function HeroSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   strength={0.2}
-                  className="flex items-center gap-2 px-7 py-4 rounded-xl bg-[#25D366]/15 text-[#25D366] hover:bg-[#25D366] hover:text-ink font-semibold border border-[#25D366]/30 transition-all duration-300 shadow-lg shadow-[#25D366]/10"
+                  className="flex items-center gap-2 px-7 py-4 rounded-xl bg-[#25D366]/15 text-positive hover:bg-[#25D366] hover:text-on-bright font-semibold border border-[#25D366]/30 transition-all duration-300 shadow-lg shadow-[#25D366]/10"
                   title="Chat on WhatsApp: +91 93448 42329"
                 >
                   <TbBrandWhatsapp size={20} aria-hidden="true" />
@@ -203,7 +203,7 @@ export default function HeroSection() {
 
               {/* Social Links */}
               <motion.div variants={fadeUp} className="flex flex-wrap gap-3 justify-center lg:justify-start items-center">
-                <span className="text-ink/40 text-sm font-semibold tracking-wider uppercase mr-2 hidden sm:block">
+                <span className="text-subtle text-sm font-semibold tracking-wider uppercase mr-2 hidden sm:block">
                   Connect:
                 </span>
                 {socialConfig.map(({ key, icon: Icon, getHref, label, color }) => {
@@ -220,20 +220,8 @@ export default function HeroSection() {
                       rel={key === "email" ? undefined : "noopener noreferrer"}
                       whileHover={{ scale: 1.15, y: -4 }}
                       whileTap={{ scale: 0.95 }}
-                      className="w-11 h-11 rounded-full bg-ink/5 border border-ink/10 flex items-center justify-center text-ink/60 transition-all duration-300"
-                      style={{
-                        "--hover-color": color,
-                      }}
-                      onMouseEnter={(e) => {
-                        e.currentTarget.style.color = color;
-                        e.currentTarget.style.borderColor = `${color}40`;
-                        e.currentTarget.style.boxShadow = `0 0 20px ${color}30`;
-                      }}
-                      onMouseLeave={(e) => {
-                        e.currentTarget.style.color = "";
-                        e.currentTarget.style.borderColor = "";
-                        e.currentTarget.style.boxShadow = "";
-                      }}
+                      className="social-link w-11 h-11 rounded-full bg-ink/5 border border-ink/10 flex items-center justify-center text-muted transition-all duration-300"
+                      style={{ "--social-color": color }}
                       aria-label={label}
                       title={label}
                     >
@@ -246,7 +234,7 @@ export default function HeroSection() {
                     href={`mailto:${settings.email}`}
                     whileHover={{ scale: 1.15, y: -4 }}
                     whileTap={{ scale: 0.95 }}
-                    className="w-11 h-11 rounded-full bg-ink/5 border border-ink/10 flex items-center justify-center text-ink/60 hover:text-[#8B5CF6] hover:border-[#8B5CF6]/40 hover:shadow-[0_0_20px_rgba(139,92,246,0.3)] transition-all duration-300"
+                    className="w-11 h-11 rounded-full bg-ink/5 border border-ink/10 flex items-center justify-center text-muted hover:text-brand hover:border-[#8B5CF6]/40 hover:shadow-[0_0_20px_rgba(139,92,246,0.3)] transition-all duration-300"
                     aria-label="Email"
                     title="Email"
                   >
@@ -267,6 +255,8 @@ export default function HeroSection() {
                   <img
                     src={hero.profileImageUrl}
                     alt={`${hero.name} — Full Stack Developer`}
+                    width="350"
+                    height="350"
                     fetchpriority="high"
                     loading="eager"
                     decoding="async"
@@ -280,27 +270,23 @@ export default function HeroSection() {
                 </div>
               )}
               {hero.badgeOne && (
-                <motion.div
-                  animate={{ y: [0, -10, 0] }}
-                  transition={{ duration: 3, repeat: Infinity }}
-                  className="absolute -top-4 -right-4 px-4 py-2 rounded-xl bg-violet-600/90 backdrop-blur-sm text-ink text-sm font-medium shadow-lg shadow-violet-600/25"
+                <div
+                  className="animate-float absolute -top-4 -right-4 px-4 py-2 rounded-xl bg-violet-600 backdrop-blur-sm text-white text-sm font-medium shadow-lg shadow-violet-600/25"
                 >
                   {hero.badgeOne}
-                </motion.div>
+                </div>
               )}
               {hero.badgeTwo && (
-                <motion.div
-                  animate={{ y: [0, 10, 0] }}
-                  transition={{ duration: 3.5, repeat: Infinity }}
-                  className="absolute -bottom-4 -left-4 px-4 py-2 rounded-xl bg-cyan-500/90 backdrop-blur-sm text-ink text-sm font-medium shadow-lg shadow-cyan-500/25"
+                <div
+                  className="animate-float-down absolute -bottom-4 -left-4 px-4 py-2 rounded-xl bg-cyan-500/90 backdrop-blur-sm text-on-bright text-sm font-medium shadow-lg shadow-cyan-500/25"
                 >
                   {hero.badgeTwo}
-                </motion.div>
+                </div>
               )}
             </motion.div>
           </motion.div>
         ) : (
-          <p className="text-center text-ink/60">
+          <p className="text-center text-muted">
             Configure Sanity CMS to load hero content.
           </p>
         )}

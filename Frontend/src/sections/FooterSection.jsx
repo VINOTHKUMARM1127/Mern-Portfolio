@@ -36,11 +36,11 @@ function FooterSection() {
 
   const socialLinks = [
     { icon: TbBrandGithub, href: social?.github, label: "GitHub", hoverClass: "hover:text-ink hover:bg-ink/10 hover:border-ink/30 hover:shadow-[0_0_15px_rgba(255,255,255,0.2)]" },
-    { icon: TbBrandLinkedin, href: social?.linkedin, label: "LinkedIn", hoverClass: "hover:text-[#0A66C2] hover:bg-[#0A66C2]/10 hover:border-[#0A66C2]/30 hover:shadow-[0_0_15px_rgba(10,102,194,0.2)]" },
-    { icon: TbBrandFacebook, href: social?.facebook, label: "Facebook", hoverClass: "hover:text-[#1877F2] hover:bg-[#1877F2]/10 hover:border-[#1877F2]/30 hover:shadow-[0_0_15px_rgba(24,119,242,0.2)]" },
-    { icon: TbBrandInstagram, href: social?.instagram, label: "Instagram", hoverClass: "hover:text-[#E1306C] hover:bg-[#E1306C]/10 hover:border-[#E1306C]/30 hover:shadow-[0_0_15px_rgba(225,48,108,0.2)]" },
-    { icon: TbBrandTwitter, href: social?.twitter, label: "Twitter", hoverClass: "hover:text-[#1DA1F2] hover:bg-[#1DA1F2]/10 hover:border-[#1DA1F2]/30 hover:shadow-[0_0_15px_rgba(29,161,242,0.2)]" },
-    { icon: TbBrandWhatsapp, href: getWhatsAppUrl(social?.whatsapp || contact?.phone || "+919344842329", ""), label: "WhatsApp", hoverClass: "hover:text-[#25D366] hover:bg-[#25D366]/10 hover:border-[#25D366]/30 hover:shadow-[0_0_15px_rgba(37,211,102,0.2)]" },
+    { icon: TbBrandLinkedin, href: social?.linkedin, label: "LinkedIn", hoverClass: "[--social-color:#0A66C2] social-link hover:bg-[#0A66C2]/10 hover:border-[#0A66C2]/30 hover:shadow-[0_0_15px_rgba(10,102,194,0.2)]" },
+    { icon: TbBrandFacebook, href: social?.facebook, label: "Facebook", hoverClass: "[--social-color:#1877F2] social-link hover:bg-[#1877F2]/10 hover:border-[#1877F2]/30 hover:shadow-[0_0_15px_rgba(24,119,242,0.2)]" },
+    { icon: TbBrandInstagram, href: social?.instagram, label: "Instagram", hoverClass: "[--social-color:#E1306C] social-link hover:bg-[#E1306C]/10 hover:border-[#E1306C]/30 hover:shadow-[0_0_15px_rgba(225,48,108,0.2)]" },
+    { icon: TbBrandTwitter, href: social?.twitter, label: "Twitter", hoverClass: "[--social-color:#1DA1F2] social-link hover:bg-[#1DA1F2]/10 hover:border-[#1DA1F2]/30 hover:shadow-[0_0_15px_rgba(29,161,242,0.2)]" },
+    { icon: TbBrandWhatsapp, href: getWhatsAppUrl(social?.whatsapp || contact?.phone || "+919344842329", ""), label: "WhatsApp", hoverClass: "[--social-color:#25D366] social-link hover:bg-[#25D366]/10 hover:border-[#25D366]/30 hover:shadow-[0_0_15px_rgba(37,211,102,0.2)]" },
   ].filter((l) => l.href);
 
   return (
@@ -69,8 +69,8 @@ function FooterSection() {
           
           {/* Column 1: Brand Info */}
           <div className="lg:col-span-4 flex flex-col items-start gap-6">
-            <h3 className="text-3xl font-black text-ink tracking-widest bg-gradient-to-r from-ink to-ink/70 bg-clip-text hover:text-transparent hover:bg-gradient-to-r hover:from-violet-400 hover:to-cyan-400 transition-all duration-300 flex items-center gap-2">
-              <Sparkles className="text-violet-400" size={28} />
+            <h3 className="text-3xl font-black text-ink tracking-widest brand-wordmark hover:text-transparent transition-all duration-300 flex items-center gap-2">
+              <Sparkles className="text-brand" size={28} />
               {site?.logoText || "DEVFOLIO"}
             </h3>
             <p className="text-ink/70 text-sm leading-relaxed max-w-sm">
@@ -86,7 +86,7 @@ function FooterSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ y: -4, scale: 1.05 }}
-                  className={`w-10 h-10 rounded-xl bg-ink/[0.02] border border-ink/5 flex items-center justify-center text-ink/60 transition-all duration-300 ${s.hoverClass}`}
+                  className={`w-10 h-10 rounded-xl bg-ink/[0.02] border border-ink/5 flex items-center justify-center text-muted transition-all duration-300 ${s.hoverClass}`}
                   aria-label={s.label}
                 >
                   <s.icon size={20} />
@@ -106,7 +106,7 @@ function FooterSection() {
                   key={link.label}
                   to={link.path}
                   title={`Navigate to ${link.label} page`}
-                  className="text-ink/70 hover:text-violet-400 text-sm w-fit transition-all duration-300 flex items-center gap-2 group"
+                  className="text-ink/70 hover:text-brand text-sm w-fit transition-all duration-300 flex items-center gap-2 group"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-violet-500/50 scale-0 group-hover:scale-100 transition-transform duration-300" aria-hidden="true" />
                   <span className="group-hover:translate-x-1 transition-transform duration-300">{link.label}</span>
@@ -125,7 +125,7 @@ function FooterSection() {
                 <Link
                   key={link.label}
                   to={link.path}
-                  className="text-ink/70 hover:text-cyan-400 text-sm w-fit transition-all duration-300 flex items-center gap-2 group"
+                  className="text-ink/70 hover:text-accent text-sm w-fit transition-all duration-300 flex items-center gap-2 group"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-cyan-500/50 scale-0 group-hover:scale-100 transition-transform duration-300" />
                   <span className="group-hover:translate-x-1 transition-transform duration-300">{link.label}</span>
@@ -146,10 +146,10 @@ function FooterSection() {
                   className="flex items-start gap-3 hover:text-ink transition-colors group p-3 -ml-3 rounded-xl hover:bg-ink/[0.02] border border-transparent hover:border-ink/5"
                 >
                   <div className="w-10 h-10 rounded-lg bg-violet-500/10 border border-violet-500/20 flex items-center justify-center shrink-0 group-hover:bg-violet-500/20 group-hover:scale-110 transition-all duration-300">
-                    <Mail size={18} className="text-violet-400" />
+                    <Mail size={18} className="text-brand" />
                   </div>
                   <div className="flex flex-col min-w-0">
-                    <span className="text-xs text-ink/60 mb-1">Email Me</span>
+                    <span className="text-xs text-muted mb-1">Email Me</span>
                     <span className="font-medium text-ink/80 break-words">{contact.email}</span>
                   </div>
                 </a>
@@ -161,10 +161,10 @@ function FooterSection() {
                   title={`Call ${contact.phone}`}
                 >
                   <div className="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0 group-hover:bg-emerald-500/20 group-hover:scale-110 transition-all duration-300">
-                    <Phone size={18} className="text-emerald-400" />
+                    <Phone size={18} className="text-positive" />
                   </div>
                   <div className="flex flex-col min-w-0">
-                    <span className="text-xs text-ink/60 mb-1">Phone / WhatsApp</span>
+                    <span className="text-xs text-muted mb-1">Phone / WhatsApp</span>
                     <span className="font-medium text-ink/80 break-words">{contact.phone}</span>
                   </div>
                 </a>
@@ -172,10 +172,10 @@ function FooterSection() {
               {contact?.location && (
                 <div className="flex items-start gap-3 p-3 -ml-3 rounded-xl border border-transparent">
                   <div className="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center shrink-0">
-                    <MapPin size={18} className="text-cyan-400" />
+                    <MapPin size={18} className="text-accent" />
                   </div>
                   <div className="flex flex-col min-w-0">
-                    <span className="text-xs text-ink/60 mb-1">Location</span>
+                    <span className="text-xs text-muted mb-1">Location</span>
                     <span className="font-medium text-ink/80 break-words">{contact.location}</span>
                   </div>
                 </div>
@@ -186,7 +186,7 @@ function FooterSection() {
 
         {/* Bottom row */}
         <div className="pt-8 flex flex-col sm:flex-row justify-between items-center gap-6 border-t border-ink/5">
-          <p className="text-ink/60 text-sm text-center sm:text-left">
+          <p className="text-muted text-sm text-center sm:text-left">
             © {new Date().getFullYear()} {site?.siteTitle || hero?.name || "Portfolio"}. All rights reserved.
             <span className="hidden sm:inline"> · Built with React & ❤️</span>
           </p>
@@ -194,7 +194,7 @@ function FooterSection() {
             whileHover={{ y: -3 }}
             type="button"
             onClick={scrollToTop}
-            className="flex items-center gap-2 text-ink/60 hover:text-ink text-sm font-semibold uppercase tracking-wider bg-ink/5 hover:bg-ink/10 border border-ink/5 px-5 py-2.5 rounded-xl transition-all duration-300"
+            className="flex items-center gap-2 text-muted hover:text-ink text-sm font-semibold uppercase tracking-wider bg-ink/5 hover:bg-ink/10 border border-ink/5 px-5 py-2.5 rounded-xl transition-all duration-300"
           >
             Back to Top <ArrowUp size={16} className="animate-bounce" />
           </motion.button>

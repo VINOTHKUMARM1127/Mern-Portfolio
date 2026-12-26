@@ -1,38 +1,41 @@
-import { useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion, useSpring } from "framer-motion";
+
+const spring = { stiffness: 150, damping: 15, mass: 0.1 };
 
 export default function MagneticButton({
   children,
   className = "",
   as = "button",
   strength = 0.3,
+  style,
   ...props
 }) {
-  const ref = useRef(null);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
+  const reducedMotion = useReducedMotion();
+  const x = useSpring(0, spring);
+  const y = useSpring(0, spring);
 
   const handleMouse = (e) => {
-    if (!ref.current) return;
+    if (reducedMotion) return;
     const { clientX, clientY } = e;
-    const { left, top, width, height } = ref.current.getBoundingClientRect();
+    const { left, top, width, height } = e.currentTarget.getBoundingClientRect();
     const middleX = clientX - (left + width / 2);
     const middleY = clientY - (top + height / 2);
-    setPosition({ x: middleX * strength, y: middleY * strength });
+    x.set(middleX * strength);
+    y.set(middleY * strength);
   };
 
   const handleReset = () => {
-    setPosition({ x: 0, y: 0 });
+    x.set(0);
+    y.set(0);
   };
 
   const Component = as === "a" ? motion.a : motion.button;
 
   return (
     <Component
-      ref={ref}
       onMouseMove={handleMouse}
       onMouseLeave={handleReset}
-      animate={{ x: position.x, y: position.y }}
-      transition={{ type: "spring", stiffness: 150, damping: 15, mass: 0.1 }}
+      style={{ ...style, x, y }}
       className={className}
       {...props}
     >

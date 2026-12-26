@@ -1,6 +1,15 @@
 <!doctype html>
-<html lang="en" data-theme="light"><head>
+<html lang="en" data-theme="dark"><head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<script>
+  // Match the saved palette before styles load or React hydrates.
+  try {
+    if (localStorage.getItem("portfolio-theme") === "light") {
+      document.documentElement.dataset.theme = "light";
+    }
+  } catch { /* Storage can be disabled. Keep the dark default. */ }
+</script>
+<style>:where(html[data-theme="dark"]) { color-scheme: dark; background-color: #0b1120; }</style>
 <title>Vinoth Kumar M | React & Full Stack Web Developer</title>
 <meta name="description" content="React websites, Sanity CMS and Supabase applications by Vinoth Kumar M."/>
 <meta name="robots" content="index, follow"/>
@@ -21,7 +30,7 @@
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Vinoth Kumar M","url":"https://vinothkumarm27.vercel.app/","jobTitle":"Freelance Web Developer","description":"2025 Computer Science graduate building React websites and web applications.","sameAs":["https://github.com/VINOTHKUMARM1127","https://www.linkedin.com/in/vinothkumarm27"]}</script>
 </head><body>
-<a href="#main-content" class="sr-only focus:not-sr-only focus:p-3 focus:bg-violet-100 focus:text-black focus:z-[9999] focus:fixed focus:top-4 focus:left-4 focus:rounded-lg">Skip to main content</a>
+<a href="#main-content" class="sr-only focus:not-sr-only focus:p-3 focus:bg-violet-100 focus:text-black dark:focus:bg-panel dark:focus:text-ink focus:z-[9999] focus:fixed focus:top-4 focus:left-4 focus:rounded-lg">Skip to main content</a>
 <div id="root"></div>
 <noscript><p class="px-6 py-4">You can browse the portfolio without JavaScript. Enable it for project dialogs, copy controls and review submissions, or email me at <a href="mailto:vinothkumarm1127@gmail.com">vinothkumarm1127@gmail.com</a>.</p></noscript>
 <script type="module" src="/src/main.jsx"></script>

@@ -1,23 +1,14 @@
-import { useState, useEffect, memo } from "react";
+import { useState, memo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { TbBrandWhatsapp, TbMail, TbPhone, TbX } from "react-icons/tb";
 import { usePortfolio } from "../../hooks/usePortfolio";
+import { useScrolledPast } from "../../hooks/useScrolledPast";
 import { getWhatsAppUrl } from "../../utils/contactUtils";
 
 function CTAFloating() {
-  const [visible, setVisible] = useState(false);
+  const visible = useScrolledPast(150);
   const [expanded, setExpanded] = useState(false);
   const { social, contact } = usePortfolio();
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setVisible(window.scrollY > 150);
-    };
-    // Check initial scroll
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   if (!visible) return null;
 
@@ -53,7 +44,7 @@ function CTAFloating() {
                   href={emailUrl}
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.95 }}
-                  className="w-12 h-12 rounded-full bg-violet-600 text-ink flex items-center justify-center shadow-lg shadow-violet-600/30 hover:shadow-violet-600/50 transition-all group relative"
+                  className="w-12 h-12 rounded-full bg-violet-600 text-white flex items-center justify-center shadow-lg shadow-violet-600/30 hover:shadow-violet-600/50 transition-all group relative"
                   aria-label="Send email to hire"
                   title={`Email: ${email}`}
                 >
@@ -68,7 +59,7 @@ function CTAFloating() {
                   href={phoneUrl}
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.95 }}
-                  className="w-12 h-12 rounded-full bg-cyan-600 text-ink flex items-center justify-center shadow-lg shadow-cyan-600/30 hover:shadow-cyan-600/50 transition-all group relative"
+                  className="w-12 h-12 rounded-full bg-cyan-600 text-white flex items-center justify-center shadow-lg shadow-cyan-600/30 hover:shadow-cyan-600/50 transition-all group relative"
                   aria-label="Call phone number"
                   title={`Call: ${phone}`}
                 >
@@ -85,7 +76,7 @@ function CTAFloating() {
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.95 }}
-                  className="w-12 h-12 rounded-full bg-[#25D366] text-ink flex items-center justify-center shadow-lg shadow-[#25D366]/30 hover:shadow-[#25D366]/50 transition-all group relative"
+                  className="w-12 h-12 rounded-full bg-[#25D366] text-on-bright flex items-center justify-center shadow-lg shadow-[#25D366]/30 hover:shadow-[#25D366]/50 transition-all group relative"
                   aria-label="Chat on WhatsApp"
                   title="WhatsApp: +91 93448 42329"
                 >

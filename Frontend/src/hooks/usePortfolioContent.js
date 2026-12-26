@@ -1,33 +1,52 @@
-import { useCallback, useEffect, useState } from "react";
-import { sanityConfigured } from "../sanity/client";
-import { readPortfolio } from "../utils/portfolioResource";
+import { startTransition, useCallback, useEffect, useRef, useState } from "react";
+import { sanityConfigured } from "../sanity/config";
 import { mapPortfolioData } from "../utils/mapSanityData";
 import snapshot from "../data/portfolioSnapshot.json";
+
 const initialContent = mapPortfolioData(snapshot);
+
 export default function usePortfolioContent() {
- const [data, setData] = useState(initialContent);
- const [error, setError] = useState(null);
- const refetch = useCallback(async () => {
-   if (!sanityConfigured) return;
-   try { setData(mapPortfolioData(await readPortfolio({force:true}))); setError(null); }
-   catch { setError("Live content is temporarily unavailable. Saved portfolio content is shown."); }
- }, []);
- useEffect(() => {
-   if (!sanityConfigured) return;
-   let active = true;
-   const refresh = () => {
-     if (document.hidden) return;
-     readPortfolio().then(raw => { if(active) { setData(previous => {
-       const next = mapPortfolioData(raw);
-       return JSON.stringify(previous) === JSON.stringify(next) ? previous : next;
-     }); setError(null); } }).catch(() => {
-       if(active) setError("Live content is temporarily unavailable. Saved portfolio content is shown.");
-     });
-   };
-   refresh();
-   window.addEventListener("focus", refresh);
-   document.addEventListener("visibilitychange", refresh);
-   return () => { active=false; window.removeEventListener("focus", refresh); document.removeEventListener("visibilitychange", refresh); };
- }, []);
- return {...data, loading:false, error, refetch, sanityConfigured};
+  const [data, setData] = useState(initialContent);
+  const [error, setError] = useState(null);
+  const lastResponse = useRef(null);
+
+  const load = useCallback(async (force) => {
+    if (!sanityConfigured) return;
+    try {
+      // The snapshot can hydrate without waiting for the Sanity client.
+      const { readPortfolio } = await import("../utils/portfolioResource");
+      const raw = await readPortfolio({ force });
+      // Even a fast response can arrive while a lazy section is still hydrating.
+      startTransition(() => setError(null));
+      // Focus and visibility events can both return the same cached response.
+      if (lastResponse.current === raw) return;
+      const next = mapPortfolioData(raw);
+      lastResponse.current = raw;
+      startTransition(() => {
+        setData(previous => JSON.stringify(previous) === JSON.stringify(next) ? previous : next);
+      });
+    } catch {
+      startTransition(() => {
+        setError("Live content is temporarily unavailable. Saved portfolio content is shown.");
+      });
+    }
+  }, []);
+
+  const refetch = useCallback(() => load(true), [load]);
+
+  useEffect(() => {
+    if (!sanityConfigured) return;
+    const refresh = () => {
+      if (!document.hidden) load(false);
+    };
+    refresh();
+    window.addEventListener("focus", refresh);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.removeEventListener("focus", refresh);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, [load]);
+
+  return { ...data, loading: false, error, refetch, sanityConfigured };
 }

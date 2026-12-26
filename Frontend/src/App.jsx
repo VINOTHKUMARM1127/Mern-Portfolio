@@ -3,6 +3,7 @@ import { lazy, Suspense } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence, MotionConfig } from "framer-motion";
 import { PortfolioProvider } from "./context/PortfolioContext";
+import { ThemeProvider } from "./context/ThemeContext";
 import GlobalLoader from "./components/ui/GlobalLoader";
 import PageTransition from "./components/ui/PageTransition";
 
@@ -76,12 +77,16 @@ function AnimatedRoutes() {
 
 function App() {
   return (
-    <MotionConfig reducedMotion="user"><PortfolioProvider>
-      <Suspense fallback={<GlobalLoader />}>
-        <AnimatedRoutes />
-      </Suspense>
-      <PerformanceConsent />
-    </PortfolioProvider></MotionConfig>
+    <MotionConfig reducedMotion="user">
+      <ThemeProvider>
+        <PortfolioProvider>
+          <Suspense fallback={<GlobalLoader />}>
+            <AnimatedRoutes />
+          </Suspense>
+          <PerformanceConsent />
+        </PortfolioProvider>
+      </ThemeProvider>
+    </MotionConfig>
   );
 }
 

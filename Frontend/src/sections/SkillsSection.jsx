@@ -4,6 +4,8 @@ import { TbCode } from "react-icons/tb";
 import SectionHeader from "../components/ui/SectionHeader";
 import { skillsData } from "../data/staticData";
 
+const monochromeLogos = new Set(["github", "express", "vercel"]);
+
 const containerVariants = {
   hidden: { opacity: 0 },
   show: {
@@ -53,7 +55,9 @@ function SkillsSection() {
               whileHover={{ scale: 1.05, y: -2 }}
               className="skill-pill cursor-default"
             >
-              <span className="skill-pill__logo"><img src={`/icons/skills/${skill._id}.svg`} alt="" width="28" height="28" loading="lazy" decoding="async" /></span>
+              <span className={`skill-pill__logo ${monochromeLogos.has(skill._id) ? "skill-pill__logo--monochrome" : ""}`}>
+                <img src={`/icons/skills/${skill._id}.svg`} alt="" width="28" height="28" loading="lazy" decoding="async" />
+              </span>
               <span className="font-medium text-sm text-ink/80">{skill.title}</span>
             </motion.div>
           ))}

@@ -67,15 +67,15 @@ function WhyHireMeSection() {
                 <div className="absolute inset-0 bg-gradient-to-br from-violet-500/0 via-transparent to-transparent group-hover:from-violet-500/5 transition-colors duration-500 pointer-events-none" />
 
                 <div className="relative z-10">
-                  <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-violet-500/15 to-cyan-500/15 border border-violet-500/20 flex items-center justify-center text-violet-400 mb-5 group-hover:scale-110 group-hover:border-violet-500/40 transition-all duration-300">
+                  <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-violet-500/15 to-cyan-500/15 border border-violet-500/20 flex items-center justify-center text-brand mb-5 group-hover:scale-110 group-hover:border-violet-500/40 transition-all duration-300">
                     <IconComp size={26} strokeWidth={1.5} />
                   </div>
 
-                  <h3 className="text-lg font-bold text-ink mb-3 group-hover:text-violet-300 transition-colors duration-300">
+                  <h3 className="text-lg font-bold text-ink mb-3 group-hover:text-brand transition-colors duration-300">
                     {item.title}
                   </h3>
 
-                  <p className="text-sm text-ink/50 leading-relaxed">
+                  <p className="text-sm text-subtle leading-relaxed">
                     {item.description}
                   </p>
                 </div>

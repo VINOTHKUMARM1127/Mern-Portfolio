@@ -38,13 +38,13 @@ export default function Services() {
               animate={{ opacity: 1, y: 0 }}
               className="text-4xl md:text-5xl font-black text-ink mb-6 tracking-tight"
             >
-              Web Development <span className="bg-gradient-to-r from-violet-400 to-cyan-400 text-transparent bg-clip-text">Services</span>
+              Web Development <span className="gradient-text">Services</span>
             </motion.h1>
             <motion.p 
               initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="text-lg text-ink/60 leading-relaxed"
+              className="text-lg text-muted leading-relaxed"
             >
               Responsive interfaces, editable business websites and database-driven applications, with clear scope and realistic delivery timelines.
             </motion.p>
@@ -78,23 +78,23 @@ export default function Services() {
                 <div className="flex flex-col sm:flex-row items-start gap-4 sm:gap-6 mb-6 relative z-10">
                   <div className="w-16 h-16 rounded-2xl bg-ink/5 border border-ink/10 flex items-center justify-center shrink-0 group-hover:bg-violet-500/20 group-hover:border-violet-500/40 group-hover:scale-110 transition-all duration-500 shadow-lg">
                     {service.icon ? (
-                      <Code2 aria-hidden="true" className="text-3xl text-violet-400" />
+                      <Code2 aria-hidden="true" className="text-3xl text-brand" />
                     ) : (
                       <div className="w-8 h-8 rounded-full bg-violet-400" />
                     )}
                   </div>
                   <div>
-                    <h2 className="text-2xl font-bold text-ink mb-2 group-hover:text-violet-300 transition-colors">
+                    <h2 className="text-2xl font-bold text-ink mb-2 group-hover:text-brand transition-colors">
                       {service.title}
                     </h2>
-                    <div className="inline-block px-3 py-1 rounded-lg bg-ink/5 border border-ink/10 text-cyan-400 text-xs font-bold tracking-wider uppercase">
+                    <div className="inline-block px-3 py-1 rounded-lg bg-ink/5 border border-ink/10 text-cyan-800 dark:text-accent text-xs font-bold tracking-wider uppercase">
                       {service.price}
                     </div>
                   </div>
                 </div>
 
                 {/* Description */}
-                <p className="text-ink/60 leading-relaxed mb-8 relative z-10 text-sm md:text-base">
+                <p className="text-muted leading-relaxed mb-8 relative z-10 text-sm md:text-base">
                   {service.description}
                 </p>
 
@@ -109,7 +109,7 @@ export default function Services() {
                   <ul className="space-y-3">
                     {service.features?.map((feature, idx) => (
                       <li key={idx} className="flex items-start gap-3 text-ink/70 text-sm md:text-base">
-                        <CheckCircle2 size={20} className="text-violet-400 shrink-0 mt-0.5" />
+                        <CheckCircle2 size={20} className="text-brand shrink-0 mt-0.5" />
                         <span>{feature}</span>
                       </li>
                     ))}
@@ -119,7 +119,7 @@ export default function Services() {
                 {/* CTA */}
                 <Link
                   to={`/contact?service=${encodeURIComponent(service.title)}`}
-                  className="relative z-10 w-full py-4 rounded-xl border border-ink/10 bg-ink/[0.02] hover:bg-violet-600 hover:border-violet-500 text-ink font-bold tracking-wide flex items-center justify-center gap-2 transition-all duration-300 group/btn"
+                  className="relative z-10 w-full py-4 rounded-xl border border-ink/10 bg-ink/[0.02] hover:bg-violet-600 hover:text-white hover:border-violet-500 text-ink font-bold tracking-wide flex items-center justify-center gap-2 transition-all duration-300 group/btn"
                 >
                   Request this Service
                   <ArrowRight size={18} className="group-hover/btn:translate-x-1 transition-transform" />
