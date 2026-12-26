@@ -16,9 +16,9 @@ const ProjectCard = forwardRef(function ProjectCard({ project, onSelect }, ref) 
   return <motion.article ref={ref} layout initial={false} animate={{opacity:1,y:0}} exit={{opacity:0,scale:.97}} whileHover={{y:-5}} className="project-card relative flex flex-col overflow-hidden">
     <button type="button" className="project-card__trigger absolute inset-0 z-10" aria-haspopup="dialog" aria-label={`View ${project.title}`} onClick={() => onSelect(project)}><span className="sr-only">Open project details</span></button>
     <div className="project-card__media relative overflow-hidden">
-      {project.imageUrl ? <img src={project.imageUrl} alt={project.title} loading="lazy" decoding="async" width="900" height="563" /> : <div className="w-full h-full flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-violet-100 via-indigo-50 to-cyan-100"><TbBriefcase size={38} className="text-violet-500"/><span className="text-sm font-semibold text-violet-800">{project.title.split(" — ")[0]}</span></div>}
-      {project.featured && <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 text-violet-800 border border-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider shadow-sm"><TbStar size={12}/> Featured</span>}
-      {project.year && <span className="absolute bottom-3 right-3 rounded-md bg-white/95 px-2 py-1 text-xs text-slate-700">{project.year}</span>}
+      {project.imageUrl ? <img src={project.imageUrl} alt={project.title} loading="lazy" decoding="async" width="900" height="563" /> : <div className="w-full h-full flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-violet-100 via-indigo-50 to-cyan-100 dark:from-violet-500/20 dark:via-secondary dark:to-cyan-500/10"><TbBriefcase size={38} className="text-violet-500 dark:text-brand"/><span className="text-sm font-semibold text-violet-800 dark:text-brand">{project.title.split(" — ")[0]}</span></div>}
+      {project.featured && <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-panel/95 text-violet-800 dark:text-brand border border-panel px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider shadow-sm"><TbStar size={12}/> Featured</span>}
+      {project.year && <span className="absolute bottom-3 right-3 rounded-md bg-panel/95 px-2 py-1 text-xs text-slate-700 dark:text-ink">{project.year}</span>}
     </div>
     <div className="p-6 md:p-7 flex flex-col flex-1">
       <h3 className="project-card__title">{project.title}</h3>
@@ -68,8 +68,8 @@ function ProjectsSection({ preview = false }) {
               }}
               className={`px-6 py-2.5 rounded-full text-sm font-bold tracking-wide transition-all duration-300 ${
                 tab === t.key
-                  ? "bg-ink text-surface shadow-[0_0_20px_rgba(255,255,255,0.3)] scale-105"
-                  : "bg-ink/5 text-ink/60 hover:bg-ink/10 hover:text-ink"
+                  ? "bg-ink text-surface shadow-[0_0_20px_rgba(255,255,255,0.3)] dark:bg-violet-600 dark:text-white dark:shadow-violet-500/20 scale-105"
+                  : "bg-ink/5 text-muted hover:bg-ink/10 hover:text-ink"
               }`}
             >
               {t.label}
@@ -101,10 +101,10 @@ function ProjectsSection({ preview = false }) {
             className="flex flex-col items-center justify-center py-20 text-center"
           >
             <div className="w-20 h-20 rounded-full bg-ink/5 flex items-center justify-center mb-4">
-              <TbBriefcase size={32} className="text-ink/20" />
+              <TbBriefcase size={32} className="text-muted" />
             </div>
             <h3 className="text-xl font-bold text-ink mb-2">No projects found</h3>
-            <p className="text-ink/50">Check back later for new work in this category.</p>
+            <p className="text-subtle">Check back later for new work in this category.</p>
           </motion.div>
         )}
       </div>

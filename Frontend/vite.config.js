@@ -127,11 +127,11 @@ export default defineConfig(({ mode, isSsrBuild }) => {
       },
     },
     build: {
+      manifest: isSsrBuild ? false : "prerender-manifest.json",
       cssCodeSplit: true,
       rollupOptions: {
         output: {
           manualChunks: isSsrBuild ? undefined : {
-            sanity: ["@sanity/client", "@sanity/image-url"],
             motion: ["framer-motion"],
             icons: ["react-icons", "lucide-react"],
           },

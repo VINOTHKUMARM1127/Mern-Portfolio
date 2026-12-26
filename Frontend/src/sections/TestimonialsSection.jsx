@@ -129,12 +129,12 @@ function TestimonialsSection() {
         {reviewCount >= 2 && (
           <div className="flex items-center justify-center -mt-6 mb-8">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-ink/[0.03] border border-ink/10 text-xs text-ink/80 backdrop-blur-md shadow-sm">
-              <div className="flex items-center gap-1 text-amber-400">
+              <div className="flex items-center gap-1 text-caution">
                 <TbStarFilled size={13} />
                 <span className="font-bold text-ink text-xs">{avgRating}</span>
-                <span className="text-ink/40">/ 5.0</span>
+                <span className="text-subtle">/ 5.0</span>
               </div>
-              <span className="text-ink/30">·</span>
+              <span className="text-subtle">·</span>
               <span className="text-ink/70 font-medium">
                 Based on {reviewCount} client reviews
               </span>
@@ -164,17 +164,19 @@ function TestimonialsSection() {
                     <img
                       src={current.imageUrl}
                       alt={current.clientName}
+                      width="96"
+                      height="96"
                       loading="lazy"
                       decoding="async"
                       className="w-20 h-20 md:w-24 md:h-24 rounded-full object-cover border-2 border-violet-500/30 shadow-lg shadow-violet-500/20"
                     />
                   ) : (
-                    <div className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-gradient-to-tr from-violet-600 to-cyan-500 flex items-center justify-center font-bold text-ink text-2xl border-2 border-violet-500/30 shadow-lg shadow-violet-500/20">
+                    <div className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-gradient-to-tr from-violet-600 to-cyan-700 flex items-center justify-center font-bold text-white text-2xl border-2 border-violet-500/30 shadow-lg shadow-violet-500/20">
                       {getInitials(current?.clientName)}
                     </div>
                   )}
                   <div
-                    className="absolute -bottom-2 -right-2 w-7 h-7 rounded-full bg-violet-600 border border-ink/10 flex items-center justify-center text-ink text-[10px] font-bold"
+                    className="absolute -bottom-2 -right-2 w-7 h-7 rounded-full bg-violet-600 border border-ink/10 flex items-center justify-center text-white text-[10px] font-bold"
                     aria-hidden="true"
                   >
                     ★
@@ -185,7 +187,8 @@ function TestimonialsSection() {
                 <div className="flex-1 text-center md:text-left">
                   {/* Rating Stars (clamped 1-5 safely) */}
                   <div
-                    className="flex justify-center md:justify-start gap-1 text-amber-400 mb-4"
+                    className="flex justify-center md:justify-start gap-1 text-caution mb-4"
+                    role="img"
                     aria-label={`Rating: ${safeRating} out of 5 stars`}
                   >
                     {Array.from({ length: safeRating }).map((_, i) => (
@@ -203,7 +206,7 @@ function TestimonialsSection() {
                     <h3 className="font-extrabold text-ink text-base tracking-wide">
                       {current?.clientName}
                     </h3>
-                    <p className="text-xs uppercase font-bold tracking-widest text-cyan-400 mt-0.5">
+                    <p className="text-xs uppercase font-bold tracking-widest text-accent mt-0.5">
                       {current?.clientRole}
                     </p>
                   </div>
@@ -242,7 +245,7 @@ function TestimonialsSection() {
                   className={`w-2 h-2 rounded-full transition-all duration-300 ${
                     i === safeIndex
                       ? "bg-violet-500 w-6"
-                      : "bg-ink/20 hover:bg-ink/40"
+                      : "bg-muted/80 hover:bg-muted"
                   }`}
                   aria-label={`Go to testimonial ${i + 1}`}
                 />
@@ -268,10 +271,10 @@ function TestimonialsSection() {
         <div className="flex justify-center mt-10">
           <Link
             to="/review"
-            className="group inline-flex items-center gap-2 text-xs font-medium text-ink/50 hover:text-cyan-400 transition-all duration-300 py-1.5 px-4 rounded-full border border-ink/5 hover:border-cyan-500/30 hover:bg-ink/[0.02]"
+            className="group inline-flex items-center gap-2 text-xs font-medium text-subtle hover:text-accent transition-all duration-300 py-1.5 px-4 rounded-full border border-ink/5 hover:border-cyan-500/30 hover:bg-ink/[0.02]"
           >
             <span>Worked with me on a project?</span>
-            <span className="font-semibold text-ink/70 group-hover:text-cyan-300 inline-flex items-center gap-1 underline underline-offset-4 decoration-white/20 group-hover:decoration-cyan-400/50">
+            <span className="font-semibold text-ink/70 group-hover:text-accent inline-flex items-center gap-1 underline underline-offset-4 decoration-white/20 group-hover:decoration-cyan-400/50">
               Leave a review <TbArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
             </span>
           </Link>

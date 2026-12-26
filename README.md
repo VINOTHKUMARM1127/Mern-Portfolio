@@ -70,7 +70,7 @@ Dependency versions remain locked. Automated checks do not prove third-party acc
 
 Fonts are self-hosted (Inter, OFL license in public/fonts) and images are local WebP files. Route chunks, native image loading, a shared Sanity request cache and bounded external calls reduce unnecessary work. Core content is available without JavaScript; interactive forms stay disabled until hydration to prevent accidental non-JavaScript GET submissions.
 
-The portfolio uses a fixed light design; the theme switcher and saved-theme behavior have been removed. Contact details have copy controls. The mobile menu traps keyboard focus, closes on Escape and resets when resized to desktop. A small scroll progress indicator and existing back-to-top button aid navigation.
+The portfolio defaults to dark mode. The navigation toggle saves a light or dark preference under `portfolio-theme` in local storage, and the page restores it before React hydrates. Contact details have copy controls. The mobile menu traps keyboard focus, closes on Escape and resets when resized to desktop. A small scroll progress indicator and existing back-to-top button aid navigation.
 
 Optional real-user performance monitoring uses Vercel Speed Insights. Set VITE_ENABLE_PERFORMANCE_MONITORING=true to show the consent panel. Its script loads only after approval; privacy settings allow withdrawal. Query strings and hashes are removed before measurements are sent; form content is never included. Check Vercel's Speed Insights panel for data after visitors opt in. The SDK integration does not authorize changing plans or buying paid monitoring.
 

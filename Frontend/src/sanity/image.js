@@ -1,10 +1,12 @@
 import imageUrlBuilder from "@sanity/image-url";
-import { sanityClient } from "./client";
+import { sanityConfig } from "./config";
 
-const builder = imageUrlBuilder(sanityClient);
+// Image URLs need only the project and dataset, not the network client.
+let builder;
 
 export function urlFor(source) {
   if (!source) return null;
+  builder ??= imageUrlBuilder(sanityConfig);
   return builder.image(source);
 }
 

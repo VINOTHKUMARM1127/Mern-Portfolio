@@ -1,4 +1,5 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useState } from "react";
+import { TbX } from "react-icons/tb";
 import { usePortfolio } from "../hooks/usePortfolio";
 import PageLayout from "../layouts/PageLayout";
 import HeroSection from "../sections/HeroSection";
@@ -11,6 +12,21 @@ const TestimonialsSection = lazy(() => import("../sections/TestimonialsSection")
 const FAQSection = lazy(() => import("../sections/FAQSection"));
 const ContactSection = lazy(() => import("../sections/ContactSection"));
 
+// A failed background refresh must not push the already rendered hero down.
+function ContentNotice({ message }) {
+  const [dismissed, setDismissed] = useState(false);
+  if (dismissed) return null;
+  return (
+    <div className="fixed bottom-10 left-4 right-24 z-40 flex items-center gap-2 rounded-xl border border-ink/10 bg-panel p-3 shadow-lg sm:max-w-md">
+      <p role="status" className="text-sm text-muted">{message}</p>
+      <button type="button" aria-label="Dismiss content notice" onClick={() => setDismissed(true)}
+        className="rounded-lg p-2 text-ink hover:bg-ink/5">
+        <TbX size={18} aria-hidden="true" />
+      </button>
+    </div>
+  );
+}
+
 export default function Home() {
   const { error } = usePortfolio();
 
@@ -18,7 +34,7 @@ export default function Home() {
   return (
     <PageLayout>
       <div className="home-content">
-      {error && <p role="status" className="mx-auto max-w-5xl px-6 pt-24 text-sm text-ink/60">{error}</p>}
+      {error && <ContentNotice message={error} />}
 
       {/* Conversion Funnel: Awareness → Trust → Proof → Action */}
 

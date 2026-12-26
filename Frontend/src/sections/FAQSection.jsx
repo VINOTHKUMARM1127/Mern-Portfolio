@@ -15,7 +15,7 @@ function FAQItem({ faq, isOpen, onToggle }) {
       <button
         type="button"
         onClick={onToggle}
-        className="w-full flex items-center justify-between gap-4 p-6 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0f] rounded-2xl"
+        className="w-full flex items-center justify-between gap-4 p-6 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded-2xl"
         aria-expanded={isOpen}
       >
         <h3 className="text-base md:text-lg font-semibold text-ink/90 pr-4">
@@ -24,7 +24,7 @@ function FAQItem({ faq, isOpen, onToggle }) {
         <motion.div
           animate={{ rotate: isOpen ? 180 : 0 }}
           transition={{ duration: 0.3 }}
-          className="shrink-0 w-8 h-8 rounded-full bg-ink/5 border border-ink/10 flex items-center justify-center text-ink/50"
+          className="shrink-0 w-8 h-8 rounded-full bg-ink/5 border border-ink/10 flex items-center justify-center text-subtle"
         >
           <TbChevronDown size={18} />
         </motion.div>
@@ -39,7 +39,7 @@ function FAQItem({ faq, isOpen, onToggle }) {
             transition={{ duration: 0.3, ease: "easeInOut" }}
             className="overflow-hidden"
           >
-            <p className="px-6 pb-6 text-sm md:text-base text-ink/60 leading-relaxed">
+            <p className="px-6 pb-6 text-sm md:text-base text-muted leading-relaxed">
               {faq.answer}
             </p>
           </motion.div>

@@ -12,6 +12,7 @@ import {
   TbShieldCheck,
 } from "react-icons/tb";
 import { validateReviewSpam } from "../../utils/reviewSpamRules.js";
+import { useTheme } from "../../hooks/useTheme";
 
 const RATING_LABELS = {
   0: "Select a rating (1 to 5 stars)",
@@ -25,6 +26,7 @@ const RATING_LABELS = {
 const MAX_CHARS = 800;
 
 export default function ReviewForm() {
+  const { theme } = useTheme();
   const shouldReduceMotion = useReducedMotion();
   const [hydrated,setHydrated]=useState(false);
   useEffect(()=>setHydrated(true),[]);
@@ -105,7 +107,7 @@ export default function ReviewForm() {
             turnstileEl,
             {
               sitekey: siteKey,
-              theme: "light",
+              theme,
               callback: (token) => {
                 if (isMounted) {
                   setTurnstileToken(token);
@@ -175,7 +177,7 @@ export default function ReviewForm() {
       }
       setTurnstileToken("");
     };
-  }, [siteKey, turnstileEl]);
+  }, [siteKey, turnstileEl, theme]);
 
   // Client-side validation matching server rules
   const validate = useCallback(() => {
@@ -446,7 +448,7 @@ export default function ReviewForm() {
             {/* Animated Drawn Checkmark SVG */}
             <div className="w-20 h-20 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center mx-auto mb-6 shadow-lg shadow-emerald-500/20">
               <svg
-                className="w-10 h-10 text-emerald-400"
+                className="w-10 h-10 text-positive"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -496,17 +498,17 @@ export default function ReviewForm() {
                 transition={{ delay: shouldReduceMotion ? 0 : 0.2 }}
                 className="max-w-md mx-auto mb-8 p-4 rounded-xl bg-ink/[0.03] border border-ink/10 text-left"
               >
-                <p className="text-xs uppercase tracking-wider text-cyan-400 font-semibold mb-2">
+                <p className="text-xs uppercase tracking-wider text-accent font-semibold mb-2">
                   Submission Summary
                 </p>
                 <div className="flex items-center gap-2 mb-1.5">
-                  <div className="flex items-center text-amber-400">
+                  <div className="flex items-center text-caution">
                     {[1, 2, 3, 4, 5].map((star) => (
                       <span key={star}>
                         {star <= submittedSummary.rating ? (
                           <TbStarFilled size={18} />
                         ) : (
-                          <TbStar size={18} className="text-ink/20" />
+                          <TbStar size={18} className="text-muted" />
                         )}
                       </span>
                     ))}
@@ -517,7 +519,7 @@ export default function ReviewForm() {
                 </div>
                 <p className="text-sm font-medium text-ink">
                   {submittedSummary.name}
-                  <span className="text-ink/40 font-normal ml-2">
+                  <span className="text-subtle font-normal ml-2">
                     · {submittedSummary.role}
                   </span>
                 </p>
@@ -527,7 +529,7 @@ export default function ReviewForm() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 to="/"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-ink bg-gradient-to-r from-violet-600 to-cyan-600 hover:from-violet-500 hover:to-cyan-500 shadow-lg shadow-violet-500/25 transition-all duration-300"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-white bg-gradient-to-r from-violet-600 to-cyan-700 hover:from-violet-700 hover:to-cyan-800 shadow-lg shadow-violet-500/25 transition-all duration-300"
               >
                 <TbArrowLeft size={18} /> Back to Portfolio
               </Link>
@@ -556,14 +558,14 @@ export default function ReviewForm() {
             {/* Top decorative badge */}
             <div className="mb-6 pb-6 border-b border-ink/5 flex items-center justify-between flex-wrap gap-2">
               <div>
-                <p className="text-xs uppercase tracking-widest font-semibold text-cyan-400">
+                <p className="text-xs uppercase tracking-widest font-semibold text-accent">
                   Public Feedback Form
                 </p>
-                <p className="text-xs text-ink/40 mt-0.5">
+                <p className="text-xs text-subtle mt-0.5">
                   Your feedback helps me deliver better web experiences.
                 </p>
               </div>
-              <span className="text-xs text-amber-400/90 bg-amber-400/10 px-2.5 py-1 rounded-full border border-amber-400/20 font-medium">
+              <span className="text-xs text-caution bg-amber-400/10 px-2.5 py-1 rounded-full border border-amber-400/20 font-medium">
                 Verified Reviews
               </span>
             </div>
@@ -573,14 +575,14 @@ export default function ReviewForm() {
               <motion.div
                 initial={false}
                 animate={{ opacity: 1, y: 0 }}
-                className="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/30 flex items-start gap-3 text-red-300 text-sm"
+                className="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/30 flex items-start gap-3 text-danger text-sm"
                 role="alert"
                 aria-live="polite"
               >
-                <TbAlertCircle size={20} className="shrink-0 mt-0.5 text-red-400" />
+                <TbAlertCircle size={20} className="shrink-0 mt-0.5 text-danger" />
                 <div className="flex-1">
-                  <p className="font-semibold text-red-200">Unable to submit review</p>
-                  <p className="text-xs text-red-300/80 mt-0.5 leading-relaxed">
+                  <p className="font-semibold text-danger">Unable to submit review</p>
+                  <p className="text-xs text-danger mt-0.5 leading-relaxed">
                     {serverError}
                   </p>
                   {isTimeoutOrNetworkError && (!siteKey || Boolean(turnstileToken)) && (
@@ -635,7 +637,7 @@ export default function ReviewForm() {
                       htmlFor="review-name"
                       className="block text-sm font-medium text-ink/80"
                     >
-                      Full Name <span className="text-violet-400">*</span>
+                      Full Name <span className="text-brand">*</span>
                     </label>
                     <input
                       ref={nameInputRef}
@@ -660,7 +662,7 @@ export default function ReviewForm() {
                       <p
                         id="name-error"
                         role="alert"
-                        className="text-xs text-red-400 font-medium"
+                        className="text-xs text-danger font-medium"
                       >
                         {errors.name}
                       </p>
@@ -672,7 +674,7 @@ export default function ReviewForm() {
                       htmlFor="review-role"
                       className="block text-sm font-medium text-ink/80"
                     >
-                      Designation / Company <span className="text-violet-400">*</span>
+                      Designation / Company <span className="text-brand">*</span>
                     </label>
                     <input
                       ref={roleInputRef}
@@ -696,7 +698,7 @@ export default function ReviewForm() {
                       <p
                         id="role-error"
                         role="alert"
-                        className="text-xs text-red-400 font-medium"
+                        className="text-xs text-danger font-medium"
                       >
                         {errors.role}
                       </p>
@@ -711,9 +713,9 @@ export default function ReviewForm() {
                       id="rating-group-label"
                       className="block text-sm font-medium text-ink/80"
                     >
-                      Rating <span className="text-violet-400">*</span>
+                      Rating <span className="text-brand">*</span>
                     </label>
-                    <span className="text-xs font-semibold text-cyan-400 transition-colors">
+                    <span className="text-xs font-semibold text-accent transition-colors">
                       {RATING_LABELS[activeRating]}
                     </span>
                   </div>
@@ -759,12 +761,12 @@ export default function ReviewForm() {
                             setHoverRating(0);
                             isTouchRef.current = false;
                           }}
-                          className="p-2 rounded-lg text-amber-400 transition-all duration-150 hover:bg-ink/5 hover:scale-110 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 cursor-pointer disabled:cursor-not-allowed"
+                          className="p-2 rounded-lg text-caution transition-all duration-150 hover:bg-ink/5 hover:scale-110 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 cursor-pointer disabled:cursor-not-allowed"
                         >
                           {isFilled ? (
                             <TbStarFilled size={30} />
                           ) : (
-                            <TbStar size={30} className="text-ink/25" />
+                            <TbStar size={30} className="text-muted" />
                           )}
                         </button>
                       );
@@ -775,7 +777,7 @@ export default function ReviewForm() {
                     <p
                       id="rating-error"
                       role="alert"
-                      className="text-xs text-red-400 font-medium"
+                      className="text-xs text-danger font-medium"
                     >
                       {errors.rating}
                     </p>
@@ -789,15 +791,15 @@ export default function ReviewForm() {
                       htmlFor="review-quote"
                       className="block text-sm font-medium text-ink/80"
                     >
-                      Your Review <span className="text-violet-400">*</span>
+                      Your Review <span className="text-brand">*</span>
                     </label>
                     <span
                       className={`text-xs ${
                         charCount > MAX_CHARS
-                          ? "text-red-400 font-bold"
+                          ? "text-danger font-bold"
                           : charCount >= 750
-                          ? "text-amber-400"
-                          : "text-ink/40"
+                          ? "text-caution"
+                          : "text-subtle"
                       }`}
                     >
                       {charCount}/{MAX_CHARS}
@@ -825,7 +827,7 @@ export default function ReviewForm() {
                     <p
                       id="quote-error"
                       role="alert"
-                      className="text-xs text-red-400 font-medium"
+                      className="text-xs text-danger font-medium"
                     >
                       {errors.quote}
                     </p>
@@ -835,9 +837,9 @@ export default function ReviewForm() {
                 {/* Cloudflare Turnstile Bot Challenge Container */}
                 {siteKey && (
                   <div className="pt-1 flex flex-col items-center justify-center space-y-2">
-                    <div ref={setTurnstileEl} />
+                    <div ref={setTurnstileEl} className="min-h-[65px]" />
                     {turnstileError && (
-                      <p className="text-xs text-amber-400 text-center leading-relaxed">
+                      <p className="text-xs text-caution text-center leading-relaxed">
                         Security verification widget could not load. Please check your network connection or disable ad-blockers and refresh the page.
                       </p>
                     )}
@@ -849,17 +851,17 @@ export default function ReviewForm() {
               <button
                 type="submit"
                 disabled={!hydrated || submitting || isTurnstilePending}
-                className="w-full flex items-center justify-center gap-2 py-4 px-6 rounded-xl font-semibold text-ink bg-gradient-to-r from-violet-600 via-purple-600 to-cyan-600 shadow-lg shadow-violet-500/25 hover:shadow-violet-500/40 hover:from-violet-500 hover:to-cyan-500 active:scale-[0.99] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 py-4 px-6 rounded-xl font-semibold text-white bg-gradient-to-r from-violet-600 via-purple-600 to-cyan-700 shadow-lg shadow-violet-500/25 hover:shadow-violet-500/40 hover:from-violet-700 hover:to-cyan-800 active:scale-[0.99] transition-all duration-300 disabled:saturate-50 disabled:cursor-not-allowed cursor-pointer"
               >
                 {submitting ? (
                   <>
-                    <TbLoader2 size={20} className="animate-spin text-ink" />
+                    <TbLoader2 size={20} className="animate-spin text-white" />
                     <span className="text-sm font-medium">{submitProgressText}</span>
                   </>
                 ) : isTurnstilePending ? (
                   <>
-                    <TbShieldCheck size={20} className="text-cyan-400" />
-                    <span className="text-sm font-medium text-ink/90">
+                    <TbShieldCheck size={20} className="text-white" />
+                    <span className="text-sm font-medium text-white">
                       Verifying you're human...
                     </span>
                   </>
@@ -871,7 +873,7 @@ export default function ReviewForm() {
                 )}
               </button>
 
-              <p className="text-center text-xs text-ink/40 leading-relaxed">
+              <p className="text-center text-xs text-subtle leading-relaxed">
                 Reviews are moderated to prevent automated spam before being displayed.
               </p>
             </form>

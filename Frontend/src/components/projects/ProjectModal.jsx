@@ -53,7 +53,7 @@ export default function ProjectModal({ project, onClose }) {
               <button
                 type="button"
                 onClick={onClose}
-                className="absolute top-4 right-4 z-20 p-2.5 rounded-full bg-black/50 hover:bg-black/80 backdrop-blur-md border border-ink/10 text-ink transition-all shadow-lg"
+                className="absolute top-4 right-4 z-20 p-2.5 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-md border border-white/20 text-white transition-all shadow-lg"
                 aria-label="Close"
               >
                 <TbX size={20} />
@@ -69,7 +69,7 @@ export default function ProjectModal({ project, onClose }) {
                   />
                 </div>
               ) : (
-                <div className="w-full h-32 bg-gradient-to-br from-[#1a1a24] to-panel border-b border-ink/5" />
+                <div className="w-full h-32 bg-gradient-to-br from-secondary to-panel border-b border-ink/5" />
               )}
             </div>
 
@@ -79,7 +79,7 @@ export default function ProjectModal({ project, onClose }) {
               {/* Header Info */}
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-4">
-                  <span className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-violet-500/20 text-violet-300">
+                  <span className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-violet-500/20 text-brand">
                     {project.category}
                   </span>
                   {project.year && (
@@ -92,7 +92,7 @@ export default function ProjectModal({ project, onClose }) {
               </div>
 
               {/* Description */}
-              <div className="text-ink/60 leading-relaxed text-sm sm:text-base">
+              <div className="text-muted leading-relaxed text-sm sm:text-base">
                 {(project.description || '').split('\n').map((paragraph, idx) => (
                   <p key={idx} className="mb-4 last:mb-0">
                     {paragraph}

@@ -2,8 +2,12 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePortfolio } from "../../hooks/usePortfolio";
+import { useTheme } from "../../hooks/useTheme";
+import { useScrolledPast } from "../../hooks/useScrolledPast";
 import {
   TbMenu2,
+  TbMoon,
+  TbSun,
   TbX,
   TbHome,
   TbUser,
@@ -21,17 +25,29 @@ const navItems = [
   { path: "/contact", label: "Contact", icon: TbMail },
 ];
 
+function ThemeToggle() {
+  const { theme, toggleTheme } = useTheme();
+  const label = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+
+  return (
+    <button
+      type="button"
+      onClick={toggleTheme}
+      aria-label={label}
+      title={label}
+      className="theme-toggle grid place-items-center shrink-0 p-2 lg:p-2.5 rounded-xl lg:rounded-full bg-ink/5 border border-ink/10 text-ink/80 hover:bg-violet-500/10 hover:border-violet-500/50 hover:text-brand transition-colors"
+    >
+      <TbMoon aria-hidden="true" size={20} className="theme-toggle__moon" />
+      <TbSun aria-hidden="true" size={20} className="theme-toggle__sun" />
+    </button>
+  );
+}
+
 export default function FloatingNav() {
   const location = useLocation();
   const { site, social } = usePortfolio();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const scrolled = useScrolledPast(50);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "auto";
@@ -47,8 +63,9 @@ export default function FloatingNav() {
   useEffect(() => {
     if (!menuOpen) return;
     const toggle=document.querySelector('[aria-controls="mobile-menu"]');
-    const items=()=>[toggle,...document.querySelectorAll('#mobile-menu a[href]')].filter(Boolean);
-    items()[1]?.focus();
+    const themeButton = toggle?.parentElement?.querySelector(".theme-toggle");
+    const items = () => [themeButton, toggle, ...document.querySelectorAll('#mobile-menu a[href]')].filter(Boolean);
+    document.querySelector('#mobile-menu a[href]')?.focus();
     const keydown = event => {
       if (event.key === "Escape") {event.preventDefault();setMenuOpen(false);}
       if (event.key === "Tab") {
@@ -83,7 +100,7 @@ export default function FloatingNav() {
           <Link
             to="/"
             onClick={handleNavClick}
-            className="text-xl font-extrabold text-ink tracking-wider bg-gradient-to-r from-ink to-ink/70 bg-clip-text hover:text-transparent hover:bg-gradient-to-r hover:from-violet-400 hover:to-cyan-400 transition-all duration-300"
+            className="text-xl font-extrabold text-ink tracking-wider brand-wordmark hover:text-transparent transition-all duration-300"
           >
             {logoText}
           </Link>
@@ -96,7 +113,7 @@ export default function FloatingNav() {
                   key={item.path}
                   to={item.path}
                   className={`relative px-5 py-2 text-sm font-semibold rounded-full transition-colors duration-300 ${
-                    isActive ? "text-ink" : "text-ink/60 hover:text-ink"
+                    isActive ? "text-ink" : "text-muted hover:text-ink"
                   }`}
                 >
                   {isActive && (
@@ -112,24 +129,29 @@ export default function FloatingNav() {
             })}
           </div>
 
-          {github && (
-            <motion.a
-              href={github}
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.05, y: -1 }}
-              whileTap={{ scale: 0.95 }}
-              className="flex items-center gap-2 px-5 py-2.5 text-xs font-bold uppercase tracking-wider bg-ink/5 hover:bg-ink/10 text-ink rounded-full border border-ink/10 hover:border-violet-500/50 hover:shadow-[0_0_20px_rgba(139,92,246,0.3)] transition-all duration-300"
-            >
-              <TbBrandGithub size={16} />
-              <span>GitHub</span>
-            </motion.a>
-          )}
+          <div className="relative flex items-center">
+            <div className={github ? "absolute right-full mr-3" : ""}>
+              <ThemeToggle />
+            </div>
+            {github && (
+              <motion.a
+                href={github}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.05, y: -1 }}
+                whileTap={{ scale: 0.95 }}
+                className="flex items-center gap-2 px-5 py-2.5 text-xs font-bold uppercase tracking-wider bg-ink/5 hover:bg-ink/10 text-ink rounded-full border border-ink/10 hover:border-violet-500/50 hover:shadow-[0_0_20px_rgba(139,92,246,0.3)] transition-all duration-300"
+              >
+                <TbBrandGithub size={16} />
+                <span>GitHub</span>
+              </motion.a>
+            )}
+          </div>
         </div>
       </motion.nav>
 
       {/* Mobile Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 lg:hidden" role="navigation" aria-label="Mobile navigation">
+      <nav className="fixed top-0 left-0 right-0 z-[96] lg:hidden" role="navigation" aria-label="Mobile navigation">
         <div
           className={`flex items-center justify-between px-6 py-4 transition-colors duration-300 ${
             scrolled || menuOpen
@@ -145,17 +167,19 @@ export default function FloatingNav() {
             {logoText}
           </Link>
           <div className="flex items-center gap-3">
-          <motion.button
-            whileTap={{ scale: 0.9 }}
-            type="button"
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="p-2 text-ink/80 hover:text-ink rounded-xl bg-ink/5 border border-ink/5 flex items-center justify-center"
-            aria-label="Toggle menu"
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
-          >
-            {menuOpen ? <TbX size={20} /> : <TbMenu2 size={20} />}
-          </motion.button></div>
+            <ThemeToggle />
+            <motion.button
+              whileTap={{ scale: 0.9 }}
+              type="button"
+              onClick={() => setMenuOpen(!menuOpen)}
+              className="p-2 text-ink/80 hover:text-ink rounded-xl bg-ink/5 border border-ink/5 flex items-center justify-center"
+              aria-label="Toggle menu"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+            >
+              {menuOpen ? <TbX size={20} /> : <TbMenu2 size={20} />}
+            </motion.button>
+          </div>
         </div>
 
         <AnimatePresence>
@@ -166,7 +190,7 @@ export default function FloatingNav() {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.25, ease: "easeInOut" }}
               id="mobile-menu"
-              className="fixed inset-x-0 top-[61px] bottom-0 z-40 bg-surface/98 backdrop-blur-2xl border-t border-ink/5 flex flex-col justify-between py-10 px-6"
+              className="fixed inset-x-0 top-[61px] bottom-0 z-40 bg-surface/[.98] backdrop-blur-2xl border-t border-ink/5 flex flex-col justify-between py-10 px-6"
             >
               <div className="flex flex-col gap-2">
                 {navItems.map((item, idx) => {
@@ -183,7 +207,7 @@ export default function FloatingNav() {
                         onClick={handleNavClick}
                         className={`flex items-center gap-4 px-5 py-4 rounded-2xl text-lg font-bold transition-all duration-300 ${
                           isActive
-                            ? "bg-gradient-to-r from-violet-600/20 to-cyan-500/20 border border-violet-500/30 text-violet-300"
+                            ? "bg-gradient-to-r from-violet-600/20 to-cyan-500/20 border border-violet-500/30 text-brand"
                             : "text-ink/70 hover:text-ink hover:bg-ink/5"
                         }`}
                       >
@@ -207,7 +231,7 @@ export default function FloatingNav() {
                     href={github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full flex items-center justify-center gap-2 py-4 rounded-2xl bg-gradient-to-r from-violet-600 to-cyan-500 text-ink font-bold text-sm tracking-wide shadow-lg shadow-violet-500/25"
+                    className="w-full flex items-center justify-center gap-2 py-4 rounded-2xl bg-gradient-to-r from-violet-600 to-cyan-700 text-white font-bold text-sm tracking-wide shadow-lg shadow-violet-500/25"
                   >
                     <TbBrandGithub size={20} />
                     <span>Connect on GitHub</span>
