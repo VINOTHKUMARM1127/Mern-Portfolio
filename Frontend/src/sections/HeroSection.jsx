@@ -35,6 +35,11 @@ const parentVariant = {
   show: { opacity: 1, transition: { staggerChildren: 0.08, delayChildren: 0.1 } },
 };
 
+// Keep the prerender static and pause continuous effects outside the viewport.
+function updateHeroMotion({ target, isIntersecting }) {
+  target.dataset.motion = isIntersecting ? "running" : "paused";
+}
+
 /* ── Animated name component ── */
 function AnimatedName({ text }) {
   const chars = text.split("");
@@ -107,7 +112,9 @@ export default function HeroSection() {
             initial={false}
             animate="show"
             variants={parentVariant}
-            className="flex flex-col-reverse lg:flex-row justify-between items-center gap-12"
+            onViewportEnter={updateHeroMotion}
+            onViewportLeave={updateHeroMotion}
+            className="hero-content flex flex-col-reverse lg:flex-row justify-between items-center gap-12"
           >
             {/* ── Text Content ── */}
             <div className="text-center lg:text-start flex-1 max-w-2xl mx-auto lg:mx-0">

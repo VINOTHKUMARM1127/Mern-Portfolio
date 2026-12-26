@@ -4,6 +4,7 @@ import { gzipSync, brotliCompressSync } from "node:zlib";
 import { render, routes, getPageMeta } from "../.prerender/entry-server.js";
 const template=await fs.readFile("dist/index.html","utf8");
 const manifest = JSON.parse(await fs.readFile("dist/prerender-manifest.json", "utf8"));
+const { hero } = JSON.parse(await fs.readFile("src/data/portfolioSnapshot.json", "utf8"));
 
 // Discover the current page alongside the entry script. Leave dynamic imports lazy.
 function pagePreloads(route) {
@@ -26,6 +27,10 @@ const escape=value=>value.replaceAll("&","&amp;").replaceAll('"',"&quot;").repla
 const renderPage=async route=>{
  const meta=getPageMeta(route);
  let html=template.replace('<div id="root"></div>',`<div id="root" data-prerendered="true">${await render(route)}</div>`);
+ if ((route === "/" || route === "/about") && hero.profileImage) {
+   const portrait = `<link rel="preload" as="image" fetchpriority="high" href="${escape(hero.profileImage)}"/>`;
+   html = html.replace("<title>", `${portrait}\n<title>`);
+ }
  html=html.replace("</head>", `${pagePreloads(route)}\n</head>`);
  html=html.replace(/<title>.*?<\/title>/,`<title>${escape(meta.title)}</title>`);
  for(const [selector,value] of [[/name="description" content="[^"]*"/,meta.description],[/name="robots" content="[^"]*"/,meta.robots],[/rel="canonical" href="[^"]*"/,meta.url]])html=html.replace(selector,match=>match.replace(/="[^"]*"$/,`="${escape(value)}"`));

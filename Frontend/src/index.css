@@ -798,6 +798,12 @@ html { scrollbar-gutter: stable; }
 /* Version 2.4: consistent rhythm and contact channels */
 .section-block { position:relative; padding-block:3.5rem; }
 .hero-section { padding:8rem 0 2.75rem; }
+.hero-content:not([data-motion]) :is(.animate-spin-slow, .animate-float, .animate-float-down, .animate-gradient, .animate-pulse) {
+  animation-name: none;
+}
+.hero-content[data-motion="paused"] :is(.animate-spin-slow, .animate-float, .animate-float-down, .animate-gradient, .animate-pulse) {
+  animation-play-state: paused;
+}
 .home-content { background:linear-gradient(180deg,var(--color-home-start),transparent 28%) var(--color-home-end); }
 .section-heading { margin-bottom:2rem; }
 .section-heading .section-title { margin-bottom:.7rem; }
