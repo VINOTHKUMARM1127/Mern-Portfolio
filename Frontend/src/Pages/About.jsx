@@ -1,3 +1,4 @@
+import { getMailtoUrl } from "../utils/contactUtils";
 import { motion } from "framer-motion";
 import { Briefcase, GraduationCap, MapPin, Code2, Rocket, Mail } from "lucide-react";
 import PageLayout from "../layouts/PageLayout";
@@ -19,7 +20,7 @@ const itemVariants = {
 };
 
 export default function About() {
-  const { hero, settings, contact, experience = [], education = [] } = usePortfolio();
+  const { hero, contact, experience = [], education = [] } = usePortfolio();
 
   return (
     <PageLayout>
@@ -28,7 +29,7 @@ export default function About() {
         {/* =========================================
             INTRO SECTION
             ========================================= */}
-        <section className="relative mb-32">
+        <section className="relative mb-16">
           {/* Background Ambient */}
 
           <div className="max-w-6xl mx-auto px-6 relative z-10">
@@ -68,16 +69,16 @@ export default function About() {
                     Behind the Code
                   </h1>
                   <h2 className="text-xl md:text-2xl font-semibold gradient-text">
-                    {hero?.designation || "Full Stack Developer"}
+                    {hero?.designation || "Technology Professional"}
                   </h2>
                 </motion.div>
 
                 <motion.div variants={itemVariants} className="prose prose-invert prose-lg max-w-none text-ink/70 leading-relaxed mb-10">
                   <p>
-                    {hero?.description || "I'm a passionate web developer dedicated to building polished, high-performance web applications that solve real business problems. With a strong foundation in the MERN stack and a keen eye for UI/UX design, I bridge the gap between backend architecture and frontend aesthetics."}
+                    {hero?.description || "I’m a technology professional with experience in web development."}
                   </p>
                   <p className="mt-4">
-                    As a freelance developer, I work on business websites from requirements through deployment. My work includes responsive interfaces, CMS integration, project galleries and contact flows. In personal projects, I explore authentication, databases and API integration.
+                    I joined Tata Consultancy Services (TCS) on 19 November 2026. Outside work, I use personal projects to explore authentication, API design and databases. Building RepTrack gave me a way to put those skills into practice.
                   </p>
                 </motion.div>
 
@@ -104,7 +105,7 @@ export default function About() {
                   </div>
 
                   <a
-                    href={`mailto:${contact?.email || "vinothkumarm1127@gmail.com"}?subject=${encodeURIComponent("Hiring Inquiry - Full Stack Developer")}`}
+                    href={getMailtoUrl(contact?.email)}
                     className="flex items-center gap-4 p-4 rounded-2xl bg-ink/[0.02] border border-ink/[0.05] hover:border-violet-500/30 hover:bg-ink/[0.04] transition-all group"
                     title="Send Email"
                   >
@@ -122,9 +123,9 @@ export default function About() {
                       <Rocket size={20} />
                     </div>
                     <div>
-                      <p className="text-xs text-subtle uppercase tracking-wider font-semibold mb-0.5">Availability</p>
+                      <p className="text-xs text-subtle uppercase tracking-wider font-semibold mb-0.5">Current employer</p>
                       <p className="text-sm text-ink/90 font-medium">
-                        {settings?.isAvailable ? "Open for work" : "Currently booked"}
+                        Tata Consultancy Services
                       </p>
                     </div>
                   </div>
@@ -134,22 +135,22 @@ export default function About() {
           </div>
         </section>
 
-        <section className="max-w-4xl mx-auto px-6 mb-20"><h2 className="text-3xl font-bold mb-5">Freelance Web Development</h2><p className="text-muted leading-relaxed">Independent client projects: Habile, SNK Fabrication Works and PicLite. I build responsive websites, connect editable content and prepare projects for deployment.</p><ul className="list-disc pl-5 mt-5 space-y-3 text-ink/70"><li>Translate client requirements into page structure and reusable React components.</li><li>Integrate Sanity CMS where clients need to manage their own content.</li><li>Handle responsive layouts, contact options and deployment on Vercel.</li></ul></section>
+        <section className="max-w-4xl mx-auto px-6 mb-8"><h2 className="text-3xl font-bold mb-5">Previous Client Projects</h2><p className="text-muted leading-relaxed">I built responsive websites for Habile, SNK Fabrication Works and PicLite.</p><ul className="list-disc pl-5 mt-5 space-y-3 text-ink/70"><li>Translated client requirements into page structure and reusable React components.</li><li>Integrated Sanity CMS where clients needed to manage their own content.</li><li>Handled responsive layouts, contact options and deployment on Vercel.</li></ul></section>
 
         {/* =========================================
             EXPERIENCE TIMELINE
             ========================================= */}
         {experience && experience.length > 0 && (
-          <section className="py-24 relative">
+          <section className="section-block">
             <div className="max-w-4xl mx-auto px-6 relative z-10">
               <SectionHeader
                 badge="Experience"
                 badgeIcon={Briefcase}
                 title="Work History"
-                subtitle="My professional journey and freelance experience."
+                subtitle="My professional experience and technical growth."
               />
               
-              <div className="mt-16 relative">
+              <div className="mt-8 relative">
                 {/* Timeline Line */}
                 <div className="absolute left-[28px] md:left-[36px] top-4 bottom-4 w-px bg-gradient-to-b from-transparent via-violet-500/30 to-transparent" />
 
@@ -211,7 +212,7 @@ export default function About() {
             EDUCATION TIMELINE
             ========================================= */}
         {education && education.length > 0 && (
-          <section className="py-24 relative">
+          <section className="section-block">
             
             <div className="max-w-4xl mx-auto px-6 relative z-10">
               <SectionHeader
@@ -221,7 +222,7 @@ export default function About() {
                 subtitle="Where I learned the foundations of computer science."
               />
               
-              <div className="mt-16 relative">
+              <div className="mt-8 relative">
                 {/* Timeline Line */}
                 <div className="absolute left-[28px] md:left-[36px] top-4 bottom-4 w-px bg-gradient-to-b from-transparent via-cyan-500/30 to-transparent" />
 

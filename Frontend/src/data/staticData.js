@@ -32,29 +32,25 @@ export const servicesData = [
     description:
       "Clean, responsive interfaces built with React.js and Tailwind CSS. I focus on reusable components, consistent design and a smooth experience across desktop, tablet and mobile.",
     icon: "fluent:window-sparkle-24-filled",
-    price: "Custom Quote",
     features: [
       "React.js Component Architecture",
       "Tailwind CSS Styling",
       "Responsive Mobile-First UI",
       "Cross-Browser Compatibility",
     ],
-    isPopular: false,
   },
   {
     _id: "srv-2",
     title: "CMS-Powered Business Websites",
     description:
-      "Professional websites for small businesses where you can update text, images and projects yourself. Built with React and Sanity CMS, as delivered for Habile and SNK Build Fabric Solutions.",
+      "For Habile and SNK Build Fabric Solutions, I connected React websites to Sanity CMS so editors could update text, images and project details.",
     icon: "fluent:board-24-filled",
-    price: "Custom Quote",
     features: [
       "Sanity CMS Integration",
-      "Easy Content Updates, No Code Needed",
-      "Services, Projects & Testimonials Sections",
+      "Content Editing Workflows",
+      "Project Galleries and Testimonials",
       "Deployment on Vercel",
     ],
-    isPopular: false,
   },
   {
     _id: "srv-3",
@@ -62,14 +58,12 @@ export const servicesData = [
     description:
       "Database-driven web apps with authentication and user data, built using Supabase and PostgreSQL or the Node.js, Express.js and MongoDB stack.",
     icon: "fluent:window-dev-tools-24-filled",
-    price: "Custom Quote",
     features: [
       "Supabase Auth & PostgreSQL",
       "Node.js & Express.js REST APIs",
       "MongoDB Data Modeling",
       "CRUD Operations & Data Dashboards",
     ],
-    isPopular: false,
   },
   {
     _id: "srv-4",
@@ -77,44 +71,38 @@ export const servicesData = [
     description:
       "Layouts that look right on every screen, from large monitors to small smartphones, built with performance and clean code in mind.",
     icon: "fluent:phone-laptop-24-filled",
-    price: "Custom Quote",
     features: [
       "Flexbox & Grid Layouts",
       "Media Query Optimization",
       "Fast Loading Assets",
       "Accessible, Semantic HTML",
     ],
-    isPopular: false,
   },
   {
     _id: "srv-5",
     title: "Portfolio Websites",
     description:
-      "Personal portfolio sites for students, freelancers and professionals that present projects, skills and contact details clearly.",
+      "Personal portfolio sites that present projects, skills and contact details clearly.",
     icon: "fluent:person-board-24-filled",
-    price: "Custom Quote",
     features: [
       "Tailored Design & Layout",
       "Project Showcase Sections",
       "Contact Form Integration",
       "Basic SEO Setup",
     ],
-    isPopular: false,
   },
   {
     _id: "srv-6",
-    title: "Freelance Web Solutions",
+    title: "Testing and Maintenance",
     description:
-      "Flexible contract web development with clear communication, realistic timelines and support after launch for small fixes and updates.",
+      "I check layouts across screen sizes, trace bugs and use feedback to improve published projects.",
     icon: "fluent:handshake-24-filled",
-    price: "Custom Quote",
     features: [
-      "Flexible Requirements",
-      "Regular Progress Updates",
+      "Responsive Layout Testing",
+      "Performance Audits",
       "Bug Fixes After Launch",
-      "Long-Term Collaboration",
+      "Version Control with Git",
     ],
-    isPopular: false,
   },
 ];
 
@@ -186,7 +174,7 @@ export const contactDefaultData = {
   email: "vinothkumarm1127@gmail.com",
   phone: "+919344842329",
   whatsapp: "+919344842329",
-  location: "Tamil Nadu, India (Open to OnSite/Remote)",
+  location: "Tamil Nadu, India",
   linkedin: "https://www.linkedin.com/in/vinothkumarm27",
   github: "https://github.com/vinothkumarm1127",
   portfolio: "https://vinothkumarm27.vercel.app",
@@ -227,7 +215,7 @@ export const statsData = [
 ];
 
 // ============================================================
-// WHY HIRE ME DATA - for WhyHireMeSection
+// PROFESSIONAL STRENGTHS - for WhyHireMeSection
 // ============================================================
 export const whyHireMeData = [
   {
@@ -248,7 +236,7 @@ export const whyHireMeData = [
     _id: "why-3",
     title: "Clear Communication",
     description:
-      "You get regular updates and quick replies, so you always know where your project stands.",
+      "I explain technical decisions in plain language and turn feedback into specific changes.",
     icon: "message",
   },
   {
@@ -269,81 +257,27 @@ export const processData = [
     step: 1,
     title: "Discovery",
     description:
-      "We start by discussing your requirements, goals, target audience and any technical constraints.",
+      "I identify who will use the application, what they need to do and which technical constraints matter.",
   },
   {
     _id: "proc-2",
     step: 2,
     title: "Design",
     description:
-      "I plan the layout and structure of the site, sharing it with you and refining it based on your feedback.",
+      "I sketch the page structure and refine the layout for different screen sizes.",
   },
   {
     _id: "proc-3",
     step: 3,
     title: "Develop",
     description:
-      "I build the site with clean, well-structured code and share regular progress updates so you stay in the loop.",
+      "I build reusable components, connect data sources and test the main user flows.",
   },
   {
     _id: "proc-4",
     step: 4,
-    title: "Deploy & Support",
+    title: "Deploy & Review",
     description:
-      "Your site goes live on a fast hosting platform, and I help with fixes and updates after launch.",
-  },
-];
-
-// ============================================================
-// FAQ DATA - for FAQSection (AEO optimized)
-// ============================================================
-export const faqData = [
-  {
-    _id: "faq-1",
-    question: "Who is Vinoth Kumar M?",
-    answer:
-      "Vinoth Kumar M is a B.Sc. Computer Science graduate (2025, PPG College of Arts & Science, Coimbatore) and React.js developer based in Tamil Nadu, India. He has built and deployed responsive websites and web apps for clients and personal projects using React.js, Tailwind CSS, Sanity CMS and Supabase, and is available to discuss freelance projects.",
-  },
-  {
-    _id: "faq-2",
-    question: "What services do you offer?",
-    answer:
-      "I offer frontend development with React.js and Tailwind CSS, CMS-powered business websites using Sanity, full stack web applications with Supabase or the Node.js, Express.js and MongoDB stack, responsive website design, and portfolio websites.",
-  },
-  {
-    _id: "faq-3",
-    question: "What is your tech stack?",
-    answer:
-      "My main skills are React.js, JavaScript, HTML, CSS and Tailwind CSS on the frontend, and Node.js, Express.js, MongoDB, Supabase and PostgreSQL on the backend. I also work with Sanity CMS, and use Git, GitHub and Vercel for version control and deployment.",
-  },
-  {
-    _id: "faq-4",
-    question: "What projects have you worked on?",
-    answer:
-      "I have built client websites for Habile and SNK Build Fabric Solutions (a Bangalore-based fabrication company) using React.js, Tailwind CSS and Sanity CMS, and a workout tracking platform called RepTrack using React.js, Supabase and PostgreSQL. All three are live and linked in my portfolio.",
-  },
-  {
-    _id: "faq-5",
-    question: "Are you open to job opportunities?",
-    answer:
-      "I am available to discuss suitable web development projects. Contact me to confirm my current availability and timeline.",
-  },
-  {
-    _id: "faq-6",
-    question: "How much does a website cost?",
-    answer:
-      "The cost depends on the number of pages, features and timeline. A simple business or portfolio site costs far less than a full-stack app with login and a database. Share your requirements and I will give you a clear, fair quote.",
-  },
-  {
-    _id: "faq-7",
-    question: "How do I start a project with you?",
-    answer:
-      "Email me, start a WhatsApp chat, or call using the contact buttons on this website. We will discuss your requirements, timeline and budget, and I will then send a proposal before starting development.",
-  },
-  {
-    _id: "faq-8",
-    question: "What is your typical project timeline?",
-    answer:
-      "A simple landing page usually takes 1-2 weeks, a multi-page business website 2-4 weeks, and a full-stack web app with a backend and database 4-8 weeks, depending on complexity. I will always confirm a realistic timeline before we begin.",
+      "After deployment, I check loading times, accessibility and how the site behaves on real devices.",
   },
 ];

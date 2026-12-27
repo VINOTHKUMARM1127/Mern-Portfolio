@@ -1,10 +1,12 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { gzipSync, brotliCompressSync } from "node:zlib";
-import { render, routes, getPageMeta } from "../.prerender/entry-server.js";
+import { render, loadPublishedContent, routes, getPageMeta } from "../.prerender/entry-server.js";
 const template=await fs.readFile("dist/index.html","utf8");
 const manifest = JSON.parse(await fs.readFile("dist/prerender-manifest.json", "utf8"));
-const { hero } = JSON.parse(await fs.readFile("src/data/portfolioSnapshot.json", "utf8"));
+const content = await loadPublishedContent();
+const portraitUrl = content.hero.profileImageUrl;
+const serialized = JSON.stringify(content).replaceAll("<", "\\u003c");
 
 // Discover the current page alongside the entry script. Leave dynamic imports lazy.
 function pagePreloads(route) {
@@ -26,9 +28,11 @@ function pagePreloads(route) {
 const escape=value=>value.replaceAll("&","&amp;").replaceAll('"',"&quot;").replaceAll("<","&lt;");
 const renderPage=async route=>{
  const meta=getPageMeta(route);
- let html=template.replace('<div id="root"></div>',`<div id="root" data-prerendered="true">${await render(route)}</div>`);
- if ((route === "/" || route === "/about") && hero.profileImage) {
-   const portrait = `<link rel="preload" as="image" fetchpriority="high" href="${escape(hero.profileImage)}"/>`;
+ const markup = await render(route, content);
+ let html = template.replace('<div id="root"></div>', () =>
+   `<div id="root" data-prerendered="true">${markup}</div><script type="application/json" id="portfolio-content">${serialized}</script>`);
+ if ((route === "/" || route === "/about") && portraitUrl) {
+   const portrait = `<link rel="preload" as="image" fetchpriority="high" href="${escape(portraitUrl)}"/>`;
    html = html.replace("<title>", `${portrait}\n<title>`);
  }
  html=html.replace("</head>", `${pagePreloads(route)}\n</head>`);

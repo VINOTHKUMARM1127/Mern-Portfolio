@@ -7,7 +7,7 @@ export const DEFAULT_CONTACT = {
   email: "vinothkumarm1127@gmail.com",
   phone: "+919344842329",
   whatsappNumber: "919344842329",
-  location: "Tamil Nadu, India (Open to OnSite/Remote)",
+  location: "Tamil Nadu, India",
   linkedin: "https://www.linkedin.com/in/vinothkumarm27",
   github: "https://github.com/vinothkumarm1127",
   portfolio: "https://vinothkumarm27.vercel.app",
@@ -41,7 +41,7 @@ export function normalizeWhatsAppNumber(raw) {
  */
 export function getWhatsAppUrl(
   number = DEFAULT_CONTACT.whatsappNumber,
-  message = "Hi Vinoth! I'm interested in your web development services."
+  message = "Hi Vinoth! I saw your portfolio and would like to connect."
 ) {
   const digits = normalizeWhatsAppNumber(number);
   const textParam = message ? `?text=${encodeURIComponent(message)}` : "";
@@ -63,7 +63,7 @@ export function normalizeEmail(email) {
  */
 export function getMailtoUrl(
   email = DEFAULT_CONTACT.email,
-  subject = "Hiring Inquiry - Full Stack Developer",
+  subject = "Hello from your portfolio",
   body = ""
 ) {
   const validEmail = normalizeEmail(email);

@@ -5,6 +5,7 @@ import {
   TbBrandTwitter,
   TbBrandInstagram,
   TbBrandFacebook,
+  TbBriefcase,
   TbMail,
   TbBrandWhatsapp,
   TbArrowRight,
@@ -67,7 +68,6 @@ function SkeletonHero() {
   return (
     <div className="w-full max-w-6xl mx-auto flex flex-col-reverse lg:flex-row justify-between items-center gap-12 animate-pulse">
       <div className="flex-1 space-y-4">
-        <div className="h-8 w-48 bg-ink/10 rounded-full" />
         <div className="h-12 w-3/4 bg-ink/10 rounded" />
         <div className="h-24 w-full bg-ink/10 rounded" />
         <div className="h-10 w-full bg-ink/10 rounded" />
@@ -82,7 +82,7 @@ const socialConfig = [
   {
     key: "whatsapp",
     icon: TbBrandWhatsapp,
-    getHref: (v) => getWhatsAppUrl(v, "Hi Vinoth! I'm interested in your web development services."),
+    getHref: (v) => getWhatsAppUrl(v),
     label: "WhatsApp",
     color: "#25D366"
   },
@@ -118,26 +118,6 @@ export default function HeroSection() {
           >
             {/* ── Text Content ── */}
             <div className="text-center lg:text-start flex-1 max-w-2xl mx-auto lg:mx-0">
-              {/* Availability badge */}
-              <motion.div variants={fadeUp} className="mb-6">
-                <div
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium ${
-                    settings?.isAvailable
-                      ? "bg-green-500/10 border border-green-500/30 text-positive"
-                      : "bg-yellow-500/10 border border-yellow-500/30 text-caution"
-                  }`}
-                  role="status"
-                >
-                  <span
-                    className={`w-2 h-2 rounded-full animate-pulse ${
-                      settings?.isAvailable ? "bg-green-400" : "bg-yellow-400"
-                    }`}
-                    aria-hidden="true"
-                  />
-                  {settings?.availabilityText}
-                </div>
-              </motion.div>
-
               {/* Greeting */}
               <motion.p variants={fadeUp} className="text-lg text-muted mb-2">
                 {hero.greetings}
@@ -160,7 +140,7 @@ export default function HeroSection() {
               {hero.description && (
                 <motion.p
                   variants={fadeUp}
-                  className="text-base text-left md:text-lg text-ink/70 leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0"
+                  className="hero-summary text-base md:text-lg text-ink/70 mb-8 max-w-xl mx-auto lg:mx-0"
                 >
                   {hero.description}
                 </motion.p>
@@ -170,19 +150,19 @@ export default function HeroSection() {
               <motion.div variants={fadeUp} className="flex flex-wrap gap-4 justify-center lg:justify-start mb-8">
                 <MagneticButton
                   as="a"
-                  href={settings?.primaryCtaLink || "/contact"}
+                  href={settings?.primaryCtaLink || "/projects"}
                   strength={0.2}
                   className="flex items-center gap-2 px-7 py-4 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 text-white font-semibold shadow-lg shadow-violet-500/25 hover:shadow-violet-500/40 transition-shadow duration-300"
-                  title="Discuss a project"
+                  title="View Projects"
                 >
-                  <TbMail size={20} aria-hidden="true" />
-                  {settings?.primaryCtaText || "Hire Me"}
+                  <TbBriefcase size={20} aria-hidden="true" />
+                  {settings?.primaryCtaText || "View Projects"}
                   <TbArrowRight size={18} aria-hidden="true" />
                 </MagneticButton>
 
                 <MagneticButton
                   as="a"
-                  href={getWhatsAppUrl(socialData?.whatsapp || "919344842329", "Hi Vinoth! I'm interested in hiring you / collaborating on a web project.")}
+                  href={getWhatsAppUrl(socialData?.whatsapp || "919344842329")}
                   target="_blank"
                   rel="noopener noreferrer"
                   strength={0.2}

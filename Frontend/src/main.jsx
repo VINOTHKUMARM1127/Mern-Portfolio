@@ -4,5 +4,7 @@ import { BrowserRouter } from "react-router-dom";
 import "./index.css";
 import App from "./App";
 const root=document.getElementById("root");
-const app=<StrictMode><BrowserRouter><App/></BrowserRouter></StrictMode>;
+const content = document.getElementById("portfolio-content");
+const initialContent = content ? JSON.parse(content.textContent) : undefined;
+const app=<StrictMode><BrowserRouter><App initialContent={initialContent} /></BrowserRouter></StrictMode>;
 if(root.dataset.prerendered)hydrateRoot(root,app);else createRoot(root).render(app);

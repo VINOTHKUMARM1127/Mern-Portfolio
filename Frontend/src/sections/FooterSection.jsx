@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   TbBrandGithub,
@@ -14,6 +14,7 @@ import { usePortfolio } from "../hooks/usePortfolio";
 import { getWhatsAppUrl } from "../utils/contactUtils";
 
 function FooterSection() {
+  const { pathname } = useLocation();
   const { site, social, contact, hero } = usePortfolio();
 
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
@@ -22,7 +23,7 @@ function FooterSection() {
     { label: "Home", path: "/" },
     { label: "About", path: "/about" },
     { label: "Work", path: "/projects" },
-    { label: "Services", path: "/services" },
+    { label: "Expertise", path: "/services" },
     { label: "Contact", path: "/contact" },
   ];
 
@@ -31,7 +32,7 @@ function FooterSection() {
     { label: "MERN Stack", path: "/services" },
     { label: "CMS Websites", path: "/services" },
     { label: "API Integration", path: "/services" },
-    { label: "Freelance Services", path: "/services" },
+    { label: "Responsive Design", path: "/services" },
   ];
 
   const socialLinks = [
@@ -52,29 +53,30 @@ function FooterSection() {
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         
-        {/* CTA Banner (Moved to top of footer) */}
-        <div className="footer-cta relative flex flex-col md:flex-row items-center justify-between gap-6">
-          {/* Subtle noise pattern overlay */}
-          <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuMDUiLz4KPC9zdmc+')] opacity-20 pointer-events-none" />
-          
-          <div className="relative z-10 text-center md:text-left">
-            <h2 className="text-2xl md:text-4xl font-black text-ink mb-3">Ready to start a project?</h2>
-            <p className="text-ink/70 text-lg max-w-xl">Have a website or application in mind? Let's discuss the scope and timeline.</p>
+        {pathname !== "/" && pathname !== "/contact" && (
+          <div className="footer-cta relative flex flex-col md:flex-row items-center justify-between gap-6">
+            {/* Subtle noise pattern overlay */}
+            <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuMDUiLz4KPC9zdmc+')] opacity-20 pointer-events-none" />
+
+            <div className="relative z-10 text-center md:text-left">
+              <h2 className="text-2xl md:text-4xl font-black text-ink mb-3">Connect with Me</h2>
+              <p className="text-ink/70 text-lg max-w-xl">Questions about my projects or the tools I use? I’d be glad to hear from you.</p>
+            </div>
+            <Link to="/contact" className="site-button site-button--primary footer-talk">Get in Touch <Send size={18} aria-hidden="true"/></Link>
           </div>
-          <Link to="/contact" className="site-button site-button--primary footer-talk">Let's Talk <Send size={18} aria-hidden="true"/></Link>
-        </div>
+        )}
 
         {/* Main Footer Content */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-10">
           
           {/* Column 1: Brand Info */}
           <div className="lg:col-span-4 flex flex-col items-start gap-6">
-            <h3 className="text-3xl font-black text-ink tracking-widest brand-wordmark hover:text-transparent transition-all duration-300 flex items-center gap-2">
+            <h2 className="text-3xl font-black text-ink tracking-widest brand-wordmark hover:text-transparent transition-all duration-300 flex items-center gap-2">
               <Sparkles className="text-brand" size={28} />
               {site?.logoText || "DEVFOLIO"}
-            </h3>
+            </h2>
             <p className="text-ink/70 text-sm leading-relaxed max-w-sm">
-              {site?.siteDescription || "Crafting premium Full Stack and MERN applications with custom designs, clean codebases, and seamless integrations. Let's build something amazing together."}
+              {site?.siteDescription || "Web development projects and technical skills by Vinoth Kumar M."}
             </p>
             
             {/* Social Icons */}
@@ -97,9 +99,9 @@ function FooterSection() {
 
           {/* Column 2: Quick Links */}
           <div className="lg:col-span-2 lg:col-start-6 flex flex-col gap-6">
-            <h3 className="text-sm font-bold tracking-widest text-ink uppercase">
+            <h2 className="text-sm font-bold tracking-widest text-ink uppercase">
               Quick Links
-            </h3>
+            </h2>
             <div className="flex flex-col gap-3">
               {quickLinks.map((link) => (
                 <Link
@@ -115,11 +117,11 @@ function FooterSection() {
             </div>
           </div>
 
-          {/* Column 3: Services */}
+          {/* Column 3: Expertise */}
           <div className="lg:col-span-2 flex flex-col gap-6">
-            <h3 className="text-sm font-bold tracking-widest text-ink uppercase">
-              Services
-            </h3>
+            <h2 className="text-sm font-bold tracking-widest text-ink uppercase">
+              Expertise
+            </h2>
             <div className="flex flex-col gap-3">
               {servicesLinks.map((link) => (
                 <Link
@@ -136,9 +138,9 @@ function FooterSection() {
 
           {/* Column 4: Contact Info */}
           <div className="lg:col-span-3 flex flex-col gap-6">
-            <h3 className="text-sm font-bold tracking-widest text-ink uppercase">
+            <h2 className="text-sm font-bold tracking-widest text-ink uppercase">
               Contact Info
-            </h3>
+            </h2>
             <div className="flex flex-col gap-4 text-sm text-ink/70">
               {contact?.email && (
                 <a

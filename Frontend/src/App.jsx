@@ -75,11 +75,11 @@ function AnimatedRoutes() {
   );
 }
 
-function App() {
+function App({ initialContent }) {
   return (
     <MotionConfig reducedMotion="user">
       <ThemeProvider>
-        <PortfolioProvider>
+        <PortfolioProvider initialContent={initialContent}>
           <Suspense fallback={<GlobalLoader />}>
             <AnimatedRoutes />
           </Suspense>

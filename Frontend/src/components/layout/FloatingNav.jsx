@@ -21,7 +21,7 @@ const navItems = [
   { path: "/", label: "Home", icon: TbHome },
   { path: "/about", label: "About", icon: TbUser },
   { path: "/projects", label: "Projects", icon: TbBriefcase },
-  { path: "/services", label: "Services", icon: TbSparkles },
+  { path: "/services", label: "Expertise", icon: TbSparkles },
   { path: "/contact", label: "Contact", icon: TbMail },
 ];
 

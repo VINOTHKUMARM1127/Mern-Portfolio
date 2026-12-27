@@ -3,7 +3,7 @@ import { PORTFOLIO_QUERY } from "../sanity/queries";
 let cached = null;
 let cachedAt = 0;
 let pending = null;
-const MAX_AGE = 60000;
+const MAX_AGE = 15000;
 export function readPortfolio({ force = false } = {}) {
   if (pending) return pending;
   if (!force && cached && Date.now() - cachedAt < MAX_AGE) return Promise.resolve(cached);

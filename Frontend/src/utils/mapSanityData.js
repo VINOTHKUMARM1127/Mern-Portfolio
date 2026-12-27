@@ -27,39 +27,55 @@ function formatDate(dateStr) {
   }
 }
 
+// Reuse optimized WebP files only while the published asset still matches.
+function imageUrl(image, local, width) {
+  const hash = image?.asset?._ref?.split("-")[1];
+  if (hash && local?.startsWith("/images/" + hash + "-")) return local;
+  return getImageUrl(image, { width });
+}
+
+function profileText(value, fallback) {
+  const text = value?.trim();
+  const promotion = /open (?:for|to) (?:work|freelanc|job)|available for (?:hire|work|freelanc)|hire me|fast delivery|freelance web developer|freelance web products/i;
+  return text && !promotion.test(text) ? text : fallback;
+}
+
 export function mapPortfolioData(raw) {
-  raw = raw || snapshot;
-  raw = { ...snapshot, ...raw, hero: { ...snapshot.hero, ...raw.hero, profileImage: raw.hero?.profileImage?.asset?._ref?.includes(snapshot.hero.profileImage.split("/").pop().split("-")[0]) ? snapshot.hero.profileImage : (raw.hero?.profileImage || snapshot.hero.profileImage), description: snapshot.hero.description, designation: snapshot.hero.designation, resumeUrl: snapshot.hero.resumeUrl, primaryCtaText: snapshot.hero.primaryCtaText, primaryCtaLink: snapshot.hero.primaryCtaLink } };
-  const liveProjects = raw.projects || [];
-  const mergedProjects = snapshot.projects.map(p => {
-    const live = liveProjects.find(item => item._id === p._id || (p._id === "local-reptrack" && /\breptrack\b/i.test(item.title || "")));
-    if (!live) return p;
-    return { ...live, ...p, _id: live._id, githubUrl: live.githubUrl,
-      liveUrl: live.liveUrl === "https://snkfabricationsworks.vercel.app" ? p.liveUrl : live.liveUrl };
-  });
-  raw.projects = [...mergedProjects, ...liveProjects.filter(p => !mergedProjects.some(item => item._id === p._id))];
-
-  const hero = raw.hero
-    ? {
-        ...raw.hero,
-        profileImageUrl: getImageUrl(raw.hero.profileImage, { width: 500 }),
-      }
-    : null;
-
-  // We are removing the dynamic About schema, using hero description directly in Hero
+  raw ??= snapshot;
+  const saved = snapshot.hero;
+  const published = raw?.hero || saved;
+  const hero = {
+    ...published,
+    name: published.name || saved.name,
+    greetings: profileText(published.greetings, saved.greetings),
+    designation: profileText(published.designation, saved.designation),
+    description: profileText(published.description, saved.description),
+    badgeOne: profileText(published.badgeOne, ""),
+    badgeTwo: profileText(published.badgeTwo, ""),
+    profileImageUrl: imageUrl(published.profileImage || saved.profileImage, saved.profileImage, 500),
+    // The portfolio always links to projects, regardless of legacy hiring fields.
+    primaryCtaText: saved.primaryCtaText,
+    primaryCtaLink: saved.primaryCtaLink,
+  };
   const about = null;
+  const resumeUrl = externalUrl(published.resumeUrl);
 
-  // Derive resumeUrl from hero's resumeUrl or resumeFile
-  const resumeUrl = hero?.resumeUrl || null;
-
-  const projects = (raw.projects || []).map((p) => ({
+  // RepTrack predates its Studio document. Keep it until a published copy exists.
+  const items = raw?.projects ?? snapshot.projects;
+  const repTrack = snapshot.projects.find(p => p._id === "local-reptrack");
+  const includeLocal = repTrack && !items.some(p =>
+    p._id === repTrack._id || p.liveUrl === repTrack.liveUrl || /\breptrack\b/i.test(p.title)
+  );
+  const projects = (includeLocal ? [...items, repTrack] : items).map((p) => ({
     _id: p._id,
     title: p.title,
     description: p.description || "Project details will be available soon.",
-    imageUrl: getImageUrl(p.image, { width: 800 }),
+    imageUrl: imageUrl(p.image, snapshot.projects.find(item => item._id === p._id)?.image, 800),
     techStack: p.techStack || [],
     githubUrl: externalUrl(p.githubUrl),
-    liveUrl: externalUrl(p.liveUrl),
+    // The original SNK deployment is gone. Respect future URL edits in Studio.
+    liveUrl: externalUrl(p.liveUrl === "https://snkfabricationsworks.vercel.app"
+      ? snapshot.projects.find(item => item._id === p._id)?.liveUrl : p.liveUrl),
     category: p.category,
     featured: p.featured,
     year: formatDate(p.completedAt),
@@ -99,10 +115,8 @@ export function mapPortfolioData(raw) {
   };
 
   const settings = {
-    isAvailable: hero?.isAvailable ?? true,
-    availabilityText: hero?.availabilityText || "Open for Freelance",
-    primaryCtaText: hero?.primaryCtaText || "Hire Me",
-    primaryCtaLink: hero?.primaryCtaLink || "#contact",
+    primaryCtaText: hero?.primaryCtaText || "View Projects",
+    primaryCtaLink: hero?.primaryCtaLink || "/projects",
     github: social.github,
     linkedin: social.linkedin,
     twitter: social.twitter,
@@ -116,7 +130,7 @@ export function mapPortfolioData(raw) {
     siteTitle: site.siteTitle,
   };
 
-  const testimonials = raw.testimonials && raw.testimonials.length > 0
+  const testimonials = Array.isArray(raw.testimonials)
     ? raw.testimonials.map((t) => ({
         _id: t._id,
         clientName: t.clientName,

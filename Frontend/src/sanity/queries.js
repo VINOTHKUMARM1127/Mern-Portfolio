@@ -1,9 +1,6 @@
 export const PORTFOLIO_QUERY = `{
-  "hero": *[_type == "hero"][0]{
-    _id, greetings, name, designation, description, profileImage,
-    isAvailable, availabilityText,
-    primaryCtaText, primaryCtaLink, secondaryCtaText, secondaryCtaLink,
-    badgeOne, badgeTwo,
+  "hero": *[_type == "hero"] | order(_updatedAt desc)[0]{
+    _id, name, greetings, designation, description, profileImage, badgeOne, badgeTwo,
     "resumeUrl": coalesce(resumeUrl, resumeFile.asset->url),
     github, linkedin, twitter, instagram, whatsapp, email, facebook
   },

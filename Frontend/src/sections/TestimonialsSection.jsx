@@ -127,7 +127,7 @@ function TestimonialsSection() {
 
         {/* Average Rating + Count summary (shown when 2+ reviews exist) */}
         {reviewCount >= 2 && (
-          <div className="flex items-center justify-center -mt-6 mb-8">
+          <div className="flex items-center justify-center mb-7">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-ink/[0.03] border border-ink/10 text-xs text-ink/80 backdrop-blur-md shadow-sm">
               <div className="flex items-center gap-1 text-caution">
                 <TbStarFilled size={13} />

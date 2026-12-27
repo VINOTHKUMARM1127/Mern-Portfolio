@@ -1,12 +1,10 @@
 import { startTransition, useCallback, useEffect, useRef, useState } from "react";
 import { sanityConfigured } from "../sanity/config";
 import { mapPortfolioData } from "../utils/mapSanityData";
-import snapshot from "../data/portfolioSnapshot.json";
 
-const initialContent = mapPortfolioData(snapshot);
 
-export default function usePortfolioContent() {
-  const [data, setData] = useState(initialContent);
+export default function usePortfolioContent(initialContent) {
+  const [data, setData] = useState(() => initialContent ?? mapPortfolioData());
   const [error, setError] = useState(null);
   const lastResponse = useRef(null);
 
@@ -39,10 +37,12 @@ export default function usePortfolioContent() {
     const refresh = () => {
       if (!document.hidden) load(false);
     };
+    const poll = setInterval(refresh, 30000);
     refresh();
     window.addEventListener("focus", refresh);
     document.addEventListener("visibilitychange", refresh);
     return () => {
+      clearInterval(poll);
       window.removeEventListener("focus", refresh);
       document.removeEventListener("visibilitychange", refresh);
     };

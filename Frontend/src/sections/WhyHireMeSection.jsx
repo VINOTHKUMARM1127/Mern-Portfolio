@@ -33,18 +33,18 @@ function WhyHireMeSection() {
     <section
       id="why-hire-me"
       className="section-block relative overflow-hidden"
-      aria-label="Why hire me"
+      aria-label="Professional Strengths"
     >
       {/* Background */}
       <div className="absolute top-1/2 left-0 w-[500px] h-[500px] bg-cyan-500/8 rounded-full blur-[150px] pointer-events-none" />
       <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-violet-600/8 rounded-full blur-[120px] pointer-events-none" />
 
-      <div className="max-w-6xl mx-auto px-6 relative z-10">
+      <div className="max-w-7xl mx-auto px-6 relative z-10">
         <SectionHeader
-          badge="Why Me"
+          badge="Approach"
           badgeIcon={TbSparkles}
-          title="Why Hire Me?"
-          subtitle="What sets me apart as your development partner."
+          title="Professional Strengths"
+          subtitle="How I approach code, communication and learning."
         />
 
         <motion.div
@@ -52,7 +52,7 @@ function WhyHireMeSection() {
           initial={false}
           whileInView="show"
           viewport={{ once: true, amount: 0.15 }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
         >
           {whyHireMeData.map((item) => {
             const IconComp = iconMap[item.icon] || TbCode;
@@ -60,15 +60,15 @@ function WhyHireMeSection() {
               <motion.div
                 key={item._id}
                 variants={cardVariants}
-                whileHover={{ y: -8 }}
-                className="group relative flex flex-col p-7 rounded-2xl border border-ink/[0.06] bg-ink/[0.02] hover:border-violet-500/30 hover:bg-ink/[0.04] transition-all duration-500 overflow-hidden"
+                whileHover={{ y: -3 }}
+                className="group relative flex flex-col p-5 rounded-2xl border border-ink/[0.06] bg-ink/[0.02] hover:border-violet-500/30 hover:bg-ink/[0.04] transition-all duration-500 overflow-hidden"
               >
                 {/* Hover glow */}
                 <div className="absolute inset-0 bg-gradient-to-br from-violet-500/0 via-transparent to-transparent group-hover:from-violet-500/5 transition-colors duration-500 pointer-events-none" />
 
                 <div className="relative z-10">
-                  <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-violet-500/15 to-cyan-500/15 border border-violet-500/20 flex items-center justify-center text-brand mb-5 group-hover:scale-110 group-hover:border-violet-500/40 transition-all duration-300">
-                    <IconComp size={26} strokeWidth={1.5} />
+                  <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-violet-500/15 to-cyan-500/15 border border-violet-500/20 flex items-center justify-center text-brand mb-5 group-hover:scale-110 group-hover:border-violet-500/40 transition-all duration-300">
+                    <IconComp size={22} strokeWidth={1.5} />
                   </div>
 
                   <h3 className="text-lg font-bold text-ink mb-3 group-hover:text-brand transition-colors duration-300">

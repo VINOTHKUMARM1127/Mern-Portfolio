@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { TbBrandWhatsapp, TbMail, TbPhone, TbX } from "react-icons/tb";
 import { usePortfolio } from "../../hooks/usePortfolio";
 import { useScrolledPast } from "../../hooks/useScrolledPast";
-import { getWhatsAppUrl } from "../../utils/contactUtils";
+import { getMailtoUrl, getWhatsAppUrl } from "../../utils/contactUtils";
 
 function CTAFloating() {
   const visible = useScrolledPast(150);
@@ -13,12 +13,11 @@ function CTAFloating() {
   if (!visible) return null;
 
   const whatsappUrl = getWhatsAppUrl(
-    social?.whatsapp || contact?.whatsapp || "+919344842329",
-    "Hi Vinoth! I'm interested in your web development services."
+    social?.whatsapp || contact?.whatsapp || "+919344842329"
   );
 
   const email = contact?.email || "vinothkumarm1127@gmail.com";
-  const emailUrl = `mailto:${email}?subject=${encodeURIComponent("Hiring Inquiry - Full Stack Developer")}`;
+  const emailUrl = getMailtoUrl(email);
   const phone = contact?.phone || "+919344842329";
   const phoneUrl = `tel:${phone.replace(/\s+/g, "")}`;
 
@@ -45,7 +44,7 @@ function CTAFloating() {
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.95 }}
                   className="w-12 h-12 rounded-full bg-violet-600 text-white flex items-center justify-center shadow-lg shadow-violet-600/30 hover:shadow-violet-600/50 transition-all group relative"
-                  aria-label="Send email to hire"
+                  aria-label="Send email to Vinoth"
                   title={`Email: ${email}`}
                 >
                   <TbMail size={22} />
